@@ -307,7 +307,7 @@ export default function Footer() {
               <Link href="/terms-and-conditions">Terms &amp; Conditions</Link>
             </div>
             <span className="af-credit">
-              Website Designed By Inquiry Bazaar Pvt. Lt{" "}
+              Website Designed By Inquiry Bazaar Pvt. Ltd.{" "}
               <a href="https://inquirybazaar.com/" target="_blank" rel="noreferrer">
                B2B Marketplace
               </a>

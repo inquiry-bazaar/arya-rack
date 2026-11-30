@@ -3,6 +3,7 @@ import { Urbanist } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileStickyNav from "@/components/MobileStickyNav";
 
 
 const urbanist = Urbanist({
@@ -23,6 +24,7 @@ export default function RootLayout({ children }) {
       <Header/>
         {children}
         <Footer/>
+     <MobileStickyNav/>
       </body>
     </html>
   );
