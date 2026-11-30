@@ -28,10 +28,10 @@ export default function Home() {
   <About/>
   <Categories/>
   <CTA/>
-  <Price/>
   <VideosSection/>
   <Products/>
   <Industries/>
+  <Price/>
   <Marquee/>
   <HowWork/>
   <FAQ/>

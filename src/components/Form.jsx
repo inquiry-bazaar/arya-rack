@@ -50,6 +50,35 @@ const locations = [
   "Other",
 ];
 
+
+const testimonials = [
+  {
+    name: "Ravi Kumar",
+    role: "Supermarket Owner",
+    location: "Delhi",
+    rating: 5,
+    message:
+      "Arya Installation made our supermarket setup simple and hassle-free. Their team helped us plan the complete rack layout, suggested suitable display racks and completed the installation professionally. The racks look excellent and make product display much more organised. Very happy with their service.",
+  },
+  {
+    name: "Retail Store Owner",
+    role: "Kirana Store Owner",
+    location: "Noida",
+    rating: 5,
+    message:
+      "We wanted a better storage and display arrangement for our retail shop. Arya Installation provided a practical solution with quality racks and professional fitting. The team was supportive throughout the process and the final setup looks neat and spacious.",
+  },
+  {
+    name: "Retail Business Owner",
+    role: "Garment Store Owner",
+    location: "Gurugram",
+    rating: 5,
+    message:
+      "Our store needed a complete display upgrade. Arya Installation understood our requirements and delivered a well-planned racking solution. The installation was smooth, the finish was impressive and the overall shopping space looks much better.",
+  },
+];
+
+
 const features = [
   { icon: PencilRuler, label: "Smart Planning" },
   { icon: Layers, label: "Quality Manufacturing" },
@@ -64,6 +93,9 @@ const empty = {
   location: "",
   message: "",
 };
+
+
+
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -205,102 +237,139 @@ export default function Form({
 
         {/* LEFT CONTENT */}
 
-        <div className="relative z-10">
+      
+{/* ================= CLIENT TESTIMONIALS ================= */}
 
-          <motion.div {...fade(0, 15)}>
-            <div className="inline-flex items-center gap-3 rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[1.8px] text-[#12469C] shadow-sm">
-              <Sparkles size={15} className="text-[#F67516]" />
-              Let's Get Started
-            </div>
-          </motion.div>
+<motion.div
+  {...fade(0.1, 25)}
+  className="relative flex min-h-full flex-col items-center overflow-hidden rounded-[24px] px-3 pb-8 pt-5 sm:px-6 sm:pt-8"
+  style={{
+    backgroundColor: "#fdfdfd",
+    backgroundImage: `
+      linear-gradient(45deg, #edf1f8 25%, transparent 25%),
+      linear-gradient(-45deg, #edf1f8 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #edf1f8 75%),
+      linear-gradient(-45deg, transparent 75%, #edf1f8 75%)
+    `,
+    backgroundSize: "24px 24px",
+    backgroundPosition: "0 0, 0 12px, 12px -12px, -12px 0px",
+  }}
+>
+  {/* HEADING */}
 
-          <motion.h1
-            id="form-heading"
-            {...fade(0.1)}
-            className="mt-7 max-w-[600px] text-[38px] font-extrabold leading-[1.13] tracking-[-1.5px] text-[#172B4D] sm:text-5xl xl:text-[60px]"
+  <div className="relative z-10 mb-7 text-center sm:mb-9">
+    <h2 className="text-[38px] font-extrabold leading-none tracking-tight text-[#2055b5] sm:text-5xl">
+      Client
+    </h2>
+
+    <p
+      className="relative -mt-1 text-[53px] leading-[1.15] text-[#2055b5] sm:text-[65px]"
+      style={{
+        fontFamily: "cursive",
+        fontWeight: 400,
+        fontStyle: "italic",
+      }}
+    >
+      Testimonial
+    </p>
+  </div>
+
+  {/* TESTIMONIAL CARD STACK */}
+
+  <div className="relative z-10 w-full max-w-[440px]">
+
+    {/* BACK CARD 3 */}
+
+    <div className="absolute -right-2 top-12 h-[88%] w-[88%] rotate-[9deg] rounded-2xl bg-white shadow-lg" />
+
+    {/* BACK CARD 2 */}
+
+    <div className="absolute -right-1 top-6 h-[94%] w-[94%] rotate-[4deg] rounded-2xl bg-[#2055b5] shadow-lg" />
+
+    {/* MAIN CARD */}
+
+    <motion.div
+      key={testimonials[0].name}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      className="relative z-10 rounded-2xl border border-slate-100 bg-white px-5 py-6 shadow-[0_18px_45px_rgba(15,35,75,0.16)] sm:px-7 sm:py-8"
+    >
+      {/* CUSTOMER DETAILS */}
+
+      <div className="flex items-center gap-3">
+        <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[#2055b5] text-white">
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-8 w-8"
           >
-            Let's Create a Store That{" "}
-            <span className="relative inline-block text-[#12469C]">
-              Stands Out.
-              <svg
-                viewBox="0 0 300 16"
-                preserveAspectRatio="none"
-                className="absolute -bottom-3 left-0 h-3 w-full"
-              >
-                <motion.path
-                  d="M2 10 C 70 3, 170 6, 298 6"
-                  fill="none"
-                  stroke={ORANGE}
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  initial={reduce ? false : { pathLength: 0 }}
-                  whileInView={{ pathLength: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1, delay: 0.6 }}
-                />
-              </svg>
-            </span>
-          </motion.h1>
-
-          <motion.p
-            {...fade(0.2)}
-            className="mt-8 max-w-[480px] text-[15px] leading-8 text-slate-500 sm:text-base"
-          >
-            Planning a new retail store or upgrading your
-            existing space? Arya Insulation delivers complete
-            retail racking solutions designed around your
-            business needs.
-          </motion.p>
-
-          {/* FEATURES */}
-
-          <ul className="mt-10 grid grid-cols-3 gap-2 sm:gap-4">
-            {features.map(({ icon: Icon, label }, i) => (
-              <motion.li
-                key={label}
-                {...fade(0.3 + i * 0.12, 20)}
-                className="flex flex-col items-start gap-3"
-              >
-                <motion.span
-                  whileHover={
-                    reduce ? undefined : { y: -5, rotate: -3 }
-                  }
-                  transition={{
-                    type: "spring",
-                    stiffness: 300,
-                    damping: 15,
-                  }}
-                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-100 bg-white text-[#12469C] shadow-sm sm:h-14 sm:w-14"
-                >
-                  <Icon size={25} strokeWidth={1.7} />
-                </motion.span>
-
-                <span className="max-w-[130px] text-[11px] font-bold leading-5 text-[#172B4D] sm:text-sm">
-                  {label}
-                </span>
-              </motion.li>
-            ))}
-          </ul>
-
-          {/* IMAGE */}
-
-          <motion.div
-            {...fade(0.45, 25)}
-            className="relative mt-10 hidden h-[230px] w-full max-w-[540px] overflow-hidden rounded-2xl bg-slate-200 shadow-xl shadow-blue-900/10 sm:block lg:h-[260px]"
-          >
-            {image && (
-              <img
-                src={image}
-                alt="Retail store display racks"
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-              />
-            )}
-
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071D42]/65 via-transparent to-transparent" />
-
-          </motion.div>
-
+            <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.42 0-8 2.24-8 5v2h16v-2c0-2.76-3.58-5-8-5Z" />
+          </svg>
         </div>
+
+        <div className="min-w-0">
+          <h3 className="text-[15px] font-extrabold text-[#2055b5]">
+            {testimonials[0].name}
+          </h3>
+
+          <p className="mt-0.5 text-[11px] font-medium text-slate-500">
+            {testimonials[0].role}
+          </p>
+
+          <p className="text-[10px] text-slate-400">
+            {testimonials[0].location}
+          </p>
+        </div>
+      </div>
+
+      {/* STARS */}
+
+      <div className="mt-3 flex gap-0.5 text-[22px] leading-none text-[#f36b0b]">
+        {Array.from({ length: testimonials[0].rating }).map((_, i) => (
+          <span key={i}>★</span>
+        ))}
+      </div>
+
+      {/* TESTIMONIAL TEXT */}
+
+      <p className="mt-5 text-[12px] font-medium leading-[1.9] text-[#244a80] sm:text-[13px]">
+        {testimonials[0].message}
+      </p>
+
+      {/* BRAND FOOTER */}
+
+      <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+        <div>
+          <p className="text-[12px] font-extrabold tracking-wide text-[#2055b5]">
+            ARYA INSTALLATION
+          </p>
+          <p className="mt-0.5 text-[9px] font-medium tracking-wider text-slate-400">
+            RETAIL RACKING SOLUTIONS
+          </p>
+        </div>
+
+        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-[#2055b5]">
+          <CheckCircle2 size={21} />
+        </div>
+      </div>
+    </motion.div>
+  </div>
+
+  {/* BLUE BOTTOM BACKGROUND */}
+
+  <div className="absolute bottom-0 left-0 h-[22%] w-full bg-[#2055b5]" />
+
+  {/* BOTTOM LABEL */}
+
+  <div className="relative z-10 mt-9 text-center">
+    <p className="text-xs font-semibold tracking-wider text-white">
+      Trusted Retail Racking Solutions
+    </p>
+  </div>
+</motion.div>
+
 
         {/* RIGHT FORM */}
 

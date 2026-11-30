@@ -78,7 +78,8 @@ export default function About() {
     <main className="overflow-hidden bg-white text-[#0A2457]">
 
       {/* HERO SECTION */}
-      <section className="relative px-5 pb-20 pt-20 sm:px-8 lg:px-16 lg:pb-20 lg:pt-28">
+      <section className="relative px-5 pb-20 pt-20 sm:px-8 lg:px-16 
+      lg:pb-20 lg:pt-28">
         <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-100/50 blur-3xl" />
         <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-orange-100/50 blur-3xl" />
 

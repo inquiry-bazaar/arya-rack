@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 // Category Data — 10 categories
 const CATEGORIES = [
@@ -113,6 +113,15 @@ function CategoryCard({ item, index, reduce }) {
           {item.title}
         </h3>
       </div>
+      <span
+        className="mt-2.5 inline-flex items-center gap-2 border-b
+          border-[#183B67]/30 pb-1 text-xs font-semibold text-[#183B67]
+          transition-all duration-300 group-hover:border-[#D98A4A]
+          group-hover:text-[#D98A4A]"
+      >
+        View More
+        <ArrowUpRight size={14} />
+      </span>
 
       <span className="h-[3px] w-9 rounded-full bg-[#F67516]
         transition-all duration-300 group-hover:w-full" />

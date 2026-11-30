@@ -282,6 +282,14 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+@media (max-width: 639px) {
+  body > section,
+  main > section {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+}
+
 /* =========================================
    ACCESSIBILITY
 ========================================= */
