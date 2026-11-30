@@ -4135,7 +4135,7 @@ These display racks are intended for mobile accessory shops. Retailers, dealers,
       { title: "Revolving Mobile Accessories Stand", slug: "revolving-mobile-accessories-stand", image: "/product/Revolving Mobile Accessories Stand.webp" },
       { title: "Earphone & Headphone Display Stand", slug: "earphone-and-headphone-display-stand", image: "/product/Earphone & Headphone Display Stand.webp" },
       { title: "Smartwatch Display Stand", slug: "smartwatch-display-stand", image: "/electronics.webp" },
-      { title: "Mobile Phone Display Counter", slug: "mobile-phone-display-counter", image: "/product/Mobile Phone Display Counter (1).webp" },
+      { title: "Mobile Phone Display Counter", slug: "mobile-phone-display-counter", image: "/product/Home%20Appliance%20Display%20Rack.webp" },
     ],
   },
   {
@@ -4220,7 +4220,7 @@ These display racks are intended for mobile shop counters. Retailers, dealers, s
     relatedProducts: [
       { title: "Earphone & Headphone Display Stand", slug: "earphone-and-headphone-display-stand", image: "/product/Earphone & Headphone Display Stand.webp" },
       { title: "Smartwatch Display Stand", slug: "smartwatch-display-stand", image: "/electronics.webp" },
-      { title: "Mobile Phone Display Counter", slug: "mobile-phone-display-counter", image: "/product/Mobile Phone Display Counter (1).webp" },
+      { title: "Mobile Phone Display Counter", slug: "mobile-phone-display-counter", image: "/product/Home%20Appliance%20Display%20Rack.webp" },
       { title: "Tablet & Laptop Display Table", slug: "tablet-and-laptop-display-table", image: "/product/Tablet & Laptop Display Table.webp" },
     ],
   },
@@ -4305,7 +4305,7 @@ These display racks are intended for electronics stores. Retailers, dealers, sto
     // Related products (same category)
     relatedProducts: [
       { title: "Smartwatch Display Stand", slug: "smartwatch-display-stand", image: "/electronics.webp" },
-      { title: "Mobile Phone Display Counter", slug: "mobile-phone-display-counter", image: "/product/Mobile Phone Display Counter (1).webp" },
+      { title: "Mobile Phone Display Counter", slug: "mobile-phone-display-counter", image: "/product/Home%20Appliance%20Display%20Rack.webp" },
       { title: "Tablet & Laptop Display Table", slug: "tablet-and-laptop-display-table", image: "/product/Tablet & Laptop Display Table.webp" },
       { title: "Electronics Gondola Display Rack", slug: "electronics-gondola-display-rack", image: "/product/Empty Cream Gondola Shelving in Supermarket.webp" },
     ],
@@ -4390,7 +4390,7 @@ These display racks are intended for electronics & watch stores. Retailers, deal
 
     // Related products (same category)
     relatedProducts: [
-      { title: "Mobile Phone Display Counter", slug: "mobile-phone-display-counter", image: "/product/Mobile Phone Display Counter (1).webp" },
+      { title: "Mobile Phone Display Counter", slug: "mobile-phone-display-counter", image: "/product/Home%20Appliance%20Display%20Rack.webp" },
       { title: "Tablet & Laptop Display Table", slug: "tablet-and-laptop-display-table", image: "/product/Tablet & Laptop Display Table.webp" },
       { title: "Electronics Gondola Display Rack", slug: "electronics-gondola-display-rack", image: "/product/Empty Cream Gondola Shelving in Supermarket.webp" },
       { title: "TV Display Wall Rack", slug: "tv-display-wall-rack", image: "/product/TV Display Wall Rack.webp" },
@@ -4405,7 +4405,7 @@ These display racks are intended for electronics & watch stores. Retailers, deal
     brand: "Arya Insulation Pvt Ltd",
 
     // Product images
-    image: "/product/Mobile Phone Display Counter (1).webp",
+    image: "/product/Home%20Appliance%20Display%20Rack.webp",
     gallery: ["/images/products/mobile-phone-display-counter.webp"],
 
     // Hero short description
