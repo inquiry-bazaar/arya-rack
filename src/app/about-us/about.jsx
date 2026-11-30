@@ -1,7 +1,9 @@
 
 "use client";
 
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import Popup from "@/components/Popup";
 import {
   ArrowRight,
   Award,
@@ -64,6 +66,7 @@ const qualityPoints = [
 
 export default function About() {
   const reduce = useReducedMotion();
+  const [inquiryOpen, setInquiryOpen] = useState(false);
 
   const animation = reduce
     ? {}
@@ -159,8 +162,9 @@ export default function About() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
-                href="/contact-us"
+              <button
+                type="button"
+                onClick={() => setInquiryOpen(true)}
                 className="group inline-flex items-center gap-3 rounded-full bg-[#F26A12] px-7 py-4 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-1 hover:bg-[#E4560A]"
               >
                 Get In Touch
@@ -168,7 +172,7 @@ export default function About() {
                   size={18}
                   className="transition group-hover:translate-x-1"
                 />
-              </a>
+              </button>
 
               <a
                 href="/products"
@@ -463,6 +467,7 @@ export default function About() {
           </div>
         </motion.div>
       </section>
+      <Popup open={inquiryOpen} onClose={() => setInquiryOpen(false)} />
     </main>
   );
 }

@@ -34,7 +34,7 @@ const site = {
   phone: "+91 8587901795",
   whatsapp: "918587901795",
   email: "aryaindustry36@gmail.com",
-  address: "Ground Floor Plote AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
+  address: "Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
 
   credit: "Inquiry Bazaar Pvt. Ltd.",
   creditUrl: "https://inquirybazaar.com/",

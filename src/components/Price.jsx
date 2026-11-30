@@ -2,6 +2,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import {
   Tag,
   Truck,
@@ -13,7 +14,6 @@ import {
   Store,
   MapPin,
 } from "lucide-react";
-import { raw } from "@/Data/product-source.mjs";
 
 const rackPrices = [
   { name: "Wall Rack, ", size: "6 ft × 3 ft", price: "₹4,000", type: "wall" },
@@ -24,12 +24,48 @@ const rackPrices = [
   { name: "Corner Display Rack", size: "6 ft × 2 ft", price: "₹5,000", type: "wall" },  { name: "Heavy duty rack", size: "7 ft × 4 ft", price: "₹13,800", type: "heavy" },
 ];
 
-const featuredProducts = raw.slice(0, 5).map((product) => ({
-  slug: product.slug,
-  title: product.title,
-  image: product.image,
-  price: "Custom Price",
-}));
+const bproducts = [
+  {
+    slug: "double-sided-gondola-supermarket-rack",
+    name: "Double Sided Gondola Supermarket Rack",
+    size: "Custom Size",
+    price: "₹ 2,500/ft",
+    type: "gondola",
+    image: "/product/Bright White Gondola Shelf Studio Shot.webp",
+  },
+  {
+    slug: "single-sided-wall-gondola-rack",
+    name: "Single Sided Wall Gondola Rack",
+    size: "Custom Size",
+    price: "₹ 2,000/ft",
+    type: "wall",
+    image: "/product/Single Sided Wall Gondola Rack.webp",
+  },
+  {
+    slug: "end-cap-gondola-display-rack",
+    name: "End Cap  Display Rack",
+    size: "Custom Size",
+    price: "₹ 3,500/piece",
+    type: "gondola",
+    image: "/product/End Cap Gondola Display Rack.webp",
+  },
+  {
+    slug: "corner-gondola-display-rack",
+    name: "Corner Gondola Display Rack",
+    size: "Custom Size",
+    price: "₹ 2,166/ft",
+    type: "gondola",
+    image: "/product/Modern Green-Trimmed Supermarket Display - Copy.webp",
+  },
+  {
+    slug: "perforated-back-panel-grocery-rack",
+    name: "Perforated Back Panel Grocery Rack",
+    size: "Custom Size",
+    price: "₹ 2,333/ft",
+    type: "wall",
+    image: "/product/Perforated Pegboard Wall Panel.webp",
+  },
+];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -310,7 +346,7 @@ export default function RackPricingSection() {
             {/* STORE CARDS */}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
-              {featuredProducts.map((product, index) => {
+              {bproducts.map((product, index) => {
                 return (
                   <motion.div
                     key={product.slug}
@@ -324,27 +360,27 @@ export default function RackPricingSection() {
                     }`}
                   >
                     <div className="flex flex-col ">
-                      <StoreImage
-                        src={product.image.startsWith("/") ? product.image : `/${product.image}`}
-                        alt={product.title}
-                      />
-
-                  
+                      <Link
+                        href={`/${product.slug}`}
+                        aria-label={`View ${product.name}`}
+                      >
+                        <StoreImage src={product.image} alt={product.name} />
+                      </Link>
                       <h3 className="!mt-3 text-base font-extrabold text-center 
                       leading-tight text-[#10294b]">
-                        {product.title}
+                        {product.name}
                       </h3>
                     </div>
 
                     <a
                       href={`https://wa.me/918587901795?text=${encodeURIComponent(
-                        `Hello, I would like a custom price for ${product.title}.`
+                        `Hello, I would like a custom price for ${product.name}.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-auto inline-flex items-center justify-between gap-2 rounded-xl bg-[#fff0e2] px-3 py-2.5 text-sm font-extrabold text-[#10294b] transition-colors hover:bg-[#ff7900] hover:text-white"
                     >
-                      Get {product.price}
+                      {product.price}
                       <ArrowRight size={17} />
                     </a>
                   </motion.div>

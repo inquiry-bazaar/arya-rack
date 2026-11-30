@@ -67,7 +67,7 @@ const contactDetails = [
     icon: MapPin,
     title: "Our Location",
     value: "India",
-    detail: "Ground Floor Plote AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
+    detail: "Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
     href: GOOGLE_BUSINESS_URL,
     color: "orange",
   },

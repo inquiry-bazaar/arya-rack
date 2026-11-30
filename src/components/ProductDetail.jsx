@@ -24,6 +24,12 @@ import {
   Download,
 } from "lucide-react";
 
+const getPublicImageSrc = (src) => {
+  if (typeof src !== "string" || !src.trim()) return "";
+  if (src.startsWith("/") || /^[a-z][a-z\d+.-]*:/i.test(src)) return src;
+  return `/${src}`;
+};
+
 export default function ProductDetail({ product }) {
   const [activeTab, setActiveTab] = useState("specifications");
   const [selectedImage, setSelectedImage] = useState(0);
@@ -79,11 +85,13 @@ const quickSpecs = [
     ...(product.gallery || product.images || []),
   ]
     .map((item) =>
-      typeof item === "string" ? item : item?.src || item?.image
+      getPublicImageSrc(
+        typeof item === "string" ? item : item?.src || item?.image
+      )
     )
     .filter(Boolean);
 
-  const currentImage = gallery[selectedImage] || product.image;
+  const currentImage = gallery[selectedImage] || getPublicImageSrc(product.image);
 
   // WHATSAPP LINK
   const whatsapp = `https://wa.me/918587901795?text=${encodeURIComponent(
@@ -108,22 +116,30 @@ const quickSpecs = [
 
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setForm((current) => ({
+      ...current,
+      [name]: name === "phone" ? value.replace(/\D/g, "").slice(0, 10) : value,
+    }));
   };
 
   // FORM SUBMIT
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const phone = form.phone.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      setFormStatus("Enter a valid 10-digit mobile number.");
+      return;
+    }
+
     setFormLoading(true);
     setFormStatus("Sending...");
 
     try {
       await sendInquiry({
         name: form.name,
-        phone: form.phone,
+        phone,
         email: form.email,
         place: "N/A",
         product: product.title,
@@ -132,7 +148,7 @@ const quickSpecs = [
       setFormStatus("✅ Enquiry sent successfully!");
       openInquiryWhatsApp({
         name: form.name,
-        phone: form.phone,
+        phone,
         email: form.email,
         product: product.title,
         message: form.message,
@@ -204,16 +220,8 @@ const quickSpecs = [
 
             {/* PRODUCT IMAGE GALLERY */}
 
-            <div className="grid grid-cols-[42px_1fr] items-center gap-2 sm:grid-cols-[55px_1fr] sm:gap-4">
-
-              <div className="flex flex-col items-center gap-3">
-
-                
-              </div>
-
-              {/* MAIN PRODUCT IMAGE */}
-
-              <div className="relative flex min-h-[310px] items-center justify-center 
+            {/* MAIN PRODUCT IMAGE */}
+            <div className="relative mx-auto flex min-h-[310px] w-full items-center justify-center
               overflow-hidden rounded-[20px] border border-white bg-gradient-to-br
                from-white to-[#eaf1f7] p-5 shadow-[0_15px_35px_rgba(15,45,75,0.07)] 
                sm:min-h-[440px] sm:p-8">
@@ -222,7 +230,7 @@ const quickSpecs = [
                   <img
                     src={currentImage}
                     alt={product.title}
-                    className="relative z-10 max-h-[390px] w-full object-contain"
+                    className="relative z-10 mx-auto max-h-[390px] w-full object-contain"
                   />
                 ) : (
                   <Package
@@ -239,7 +247,6 @@ const quickSpecs = [
                   <ArrowUpRight size={15} />
                 </span>
 
-              </div>
             </div>
 
             {/* PRODUCT INFORMATION */}
@@ -454,10 +461,15 @@ const quickSpecs = [
                 <input
                   name="phone"
                   type="tel"
+                  inputMode="numeric"
                   value={form.phone}
                   onChange={handleChange}
                   required
+                  minLength={10}
+                  maxLength={10}
+                  pattern="[6-9][0-9]{9}"
                   placeholder="Phone Number *"
+                  title="Enter a valid 10-digit mobile number."
                   className="h-11 w-full rounded-lg border border-[#dce5ed] bg-white px-4 text-xs outline-none transition focus:border-[#174f7e]"
                 />
 

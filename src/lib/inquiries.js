@@ -1,34 +1,59 @@
 export async function sendInquiry(inquiry) {
-  const response = await fetch("/api/inquiries", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      ...inquiry,
-      platform: `${window.location.hostname}${window.location.pathname}`,
-    }),
-  });
-
-  let result;
   try {
-    result = await response.json();
-  } catch {
-    throw new Error("The enquiry service returned an invalid response.");
-  }
+    const response = await fetch("https://brandbnalo.com/api/form/add", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: inquiry.name || "",
+        email: inquiry.email || "",
+        phone: inquiry.phone || "",
 
-  if (!response.ok || !result?.success) {
-    throw new Error(result?.message || "Failed to send your enquiry.");
+        product: inquiry.product || "",
+        message: inquiry.message || "",
+        platform: window.location.href,
+        platformEmail: "aryaindustry36@gmail.com",
+        supplierToken: "6a29506d0dd27bd1398dd5f8",
+        place: "N/A",
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result?.message || `HTTP Error: ${response.status}`);
+    }
+
+    if (!result?.success) {
+      throw new Error(result?.message || "Failed to send enquiry.");
+    }
+
+    return result;
+  } catch (error) {
+    console.error("Inquiry API Error:", error);
+    throw error;
   }
 }
 
-export function openInquiryWhatsApp({ name, email, phone, product, message }) {
+export function openInquiryWhatsApp({
+  name,
+  email,
+  phone,
+  product,
+  message,
+}) {
   const whatsappText = `Hi, I am ${name}.
 
 Email: ${email || "N/A"}
+Phone: ${phone || "N/A"}
 Product: ${product || "N/A"}
 
 Message: ${message || "N/A"}
 
-Contact: ${phone}`;
+Website: ${window.location.href}`;
+
   const whatsappUrl = `https://wa.me/918587901795?text=${encodeURIComponent(
     whatsappText
   )}`;
