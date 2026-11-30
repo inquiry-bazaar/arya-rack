@@ -4,8 +4,9 @@ import { connectDB } from "@/libs/db";
 import Blog from "@/models/Blog";
 
 export const metadata = {
-  title: "Articles | Arya Insulation",
-  description: "Read articles and insights about racking, storage and warehouse solutions.",
+  title: "Supermarket Rack Buying Guide & Tips | Arya Insulation",
+  description:
+    "How to choose supermarket racks, plan a kirana or grocery store layout and pick the right shelving. Practical guides from a Delhi display rack manufacturer.",
 };
 
 export const dynamic = "force-dynamic";

@@ -1,8 +1,9 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Privacy Policy | Arya Insulation",
-  description: "Learn how Arya Insulation handles information submitted through this website.",
+  title: "Privacy Policy | Arya Insulation Pvt. Ltd.",
+  description:
+    "How Arya Insulation Pvt. Ltd. collects, uses and protects the details you share when you contact us or request a quote for display racks.",
 };
 
 const sections = [

@@ -8,6 +8,7 @@ import Hero from "@/components/Hero";
 import HowWork from "@/components/HowWork";
 import Industries from "@/components/Industries";
 import Marquee from "@/components/Maequee";
+import Price from "@/components/Price";
 import Products from "@/components/Products";
 import VideosSection from "@/components/VideosSection";
 import { Heading2 } from "lucide-react";
@@ -27,6 +28,7 @@ export default function Home() {
   <About/>
   <Categories/>
   <CTA/>
+  <Price/>
   <VideosSection/>
   <Products/>
   <Industries/>
