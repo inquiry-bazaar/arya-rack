@@ -15,62 +15,62 @@ import {
 
 const categories = [
   {
-    id: "01",
+    
     name: "Supermarket & Grocery Display Racks",
     slug: "supermarket-grocery-display-racks",
   },
   {
-    id: "02",
+    
     name: "Fruit & Vegetable Display Racks",
     slug: "fruit-vegetable-display-racks",
   },
   {
-    id: "03",
+    
     name: "Garment & Clothing Display Racks",
     slug: "garment-clothing-display-racks",
   },
   {
-    id: "04",
+    
     name: "Footwear & Shoe Display Racks",
     slug: "footwear-shoe-display-racks",
   },
   {
-    id: "05",
+  
     name: "Pharmacy & Medical Store Racks",
     slug: "pharmacy-medical-store-racks",
   },
   {
-    id: "06",
+    
     name: "Mobile & Electronics Display Racks",
     slug: "mobile-electronics-display-racks",
   },
   {
-    id: "07",
+   
     name: "Cosmetic, Beauty & Accessories Display Racks",
     slug: "cosmetic-beauty-accessories-display-racks",
   },
   {
-    id: "08",
+   
     name: "Bakery, Snacks & Confectionery Display Racks",
     slug: "bakery-snacks-confectionery-display-racks",
   },
   {
-    id: "09",
+   
     name: "Hardware, Paint & Tool Display Racks",
     slug: "hardware-paint-tool-display-racks",
   },
   {
-    id: "10",
+    
     name: "Stationery, Book & Toy Display Racks",
     slug: "stationery-book-toy-display-racks",
   },
   {
-    id: "11",
+    
     name: "Wall Mounted & Slatwall Display Systems",
     slug: "wall-mounted-slatwall-display-systems",
   },
   {
-    id: "12",
+   
     name: "Promotional & Countertop Display Stands",
     slug: "promotional-countertop-display-stands",
   },
@@ -111,14 +111,7 @@ export default function MobileStickyNav({
 
             {/* Popup Header */}
             <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <p className="text-[15px] font-bold text-[#142c4d]">
-                  Product Categories
-                </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
-                  Explore our display rack collections
-                </p>
-              </div>
+           
 
               <button
                 onClick={closePopup}
@@ -134,17 +127,14 @@ export default function MobileStickyNav({
               {categories.map((category) => (
                 <Link
                   key={category.id}
-                  href={`${categoryBasePath}/${category.slug}`}
+                  href={category.slug}
                   onClick={() => {
                     onCategorySelect?.(category);
                     closePopup();
                   }}
                   className="group flex min-w-0 items-start gap-2.5"
                 >
-                  {/* Number */}
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#edf3ff] text-[10px] font-extrabold text-[#1455ff]">
-                    {category.id}
-                  </span>
+        
 
                   {/* Category Name */}
                   <span className="pt-0.5 text-[12px] font-medium leading-[1.5] text-[#283b57] transition-colors group-active:text-[#f36b0b]">
@@ -169,7 +159,7 @@ export default function MobileStickyNav({
             className="flex h-full flex-col items-center justify-center gap-1 text-[#17202c]"
           >
             <Home size={17} strokeWidth={2.5} />
-            <span className="text-[9px] font-semibold">Home</span>
+            <span className="text-[12px] font-semibold">Home</span>
           </Link>
 
           {/* ABOUT */}
@@ -178,7 +168,7 @@ export default function MobileStickyNav({
             className="flex h-full flex-col items-center justify-center gap-1 text-[#17202c]"
           >
             <Contact size={17} strokeWidth={2.5} />
-            <span className="text-[9px] font-semibold">About Us</span>
+            <span className="text-[12px] font-semibold">About Us</span>
           </Link>
 
           {/* PRODUCTS */}
@@ -199,7 +189,7 @@ export default function MobileStickyNav({
               )}
             </span>
 
-            <span className="mt-5 text-[9px] font-bold">
+            <span className="mt-5 text-[12px] font-bold">
               Products
             </span>
           </button>
@@ -210,7 +200,7 @@ export default function MobileStickyNav({
             className="flex h-full flex-col items-center justify-center gap-1 text-[#17202c]"
           >
             <Contact size={17} strokeWidth={2.5} />
-            <span className="text-[9px] font-semibold">Contact Us</span>
+            <span className="text-[12px] font-semibold">Contact Us</span>
           </Link>
 
           {/* CALL */}
@@ -219,22 +209,11 @@ export default function MobileStickyNav({
             className="flex h-full flex-col items-center justify-center gap-1 text-[#17202c]"
           >
             <Phone size={17} strokeWidth={2.5} />
-            <span className="text-[9px] font-semibold">Call Now</span>
+            <span className="text-[12px] font-semibold">Call Now</span>
           </a>
         </div>
       </div>
 
-      {/* ================= WHATSAPP FLOATING BUTTON ================= */}
-
-      <a
-        href="https://wa.me/918587901795"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-        className="fixed bottom-[85px] right-3 z-[9997] flex h-11 w-11 items-center justify-center rounded-full border border-white bg-[#25D366] text-white shadow-lg md:hidden"
-      >
-        <MessageCircle size={23} />
-      </a>
 
       {/* ================= SCROLL TO TOP ================= */}
 

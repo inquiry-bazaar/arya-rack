@@ -492,7 +492,7 @@ if (pathname.startsWith("/admin")) return null;
       </AnimatePresence>
 
       {/* ================= FLOATING CONTACT BUTTONS ================= */}
-      <div className="fixed bottom-6 left-5 z-40 flex flex-col gap-3">
+      <div className="fixed bottom-6 left-5 z-40 flex flex-col gap-3 hidden md:block">
         {[
           {
             href: `tel:${PHONE}`,
