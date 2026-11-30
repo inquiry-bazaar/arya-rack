@@ -22,6 +22,8 @@ import {
   Wrench,
   CheckCircle2,
   Sparkles,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { openInquiryWhatsApp, sendInquiry } from "@/lib/inquiries";
 
@@ -108,6 +110,8 @@ export default function Form({
   const [data, setData] = useState(empty);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const testimonial = testimonials[testimonialIndex];
 
   const set = (key) => (e) => {
     setData((prev) => ({
@@ -243,35 +247,15 @@ export default function Form({
 <motion.div
   {...fade(0.1, 25)}
   className="relative flex min-h-full flex-col items-center overflow-hidden rounded-[24px] px-3 pb-8 pt-5 sm:px-6 sm:pt-8"
-  style={{
-    backgroundColor: "#fdfdfd",
-    backgroundImage: `
-      linear-gradient(45deg, #edf1f8 25%, transparent 25%),
-      linear-gradient(-45deg, #edf1f8 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #edf1f8 75%),
-      linear-gradient(-45deg, transparent 75%, #edf1f8 75%)
-    `,
-    backgroundSize: "24px 24px",
-    backgroundPosition: "0 0, 0 12px, 12px -12px, -12px 0px",
-  }}
 >
   {/* HEADING */}
 
   <div className="relative z-10 mb-7 text-center sm:mb-9">
     <h2 className="text-[38px] font-extrabold leading-none tracking-tight text-[#2055b5] sm:text-5xl">
-      Client
+      Client Testimonials
     </h2>
 
-    <p
-      className="relative -mt-1 text-[53px] leading-[1.15] text-[#2055b5] sm:text-[65px]"
-      style={{
-        fontFamily: "cursive",
-        fontWeight: 400,
-        fontStyle: "italic",
-      }}
-    >
-      Testimonial
-    </p>
+    
   </div>
 
   {/* TESTIMONIAL CARD STACK */}
@@ -289,7 +273,7 @@ export default function Form({
     {/* MAIN CARD */}
 
     <motion.div
-      key={testimonials[0].name}
+      key={testimonial.name}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -311,15 +295,15 @@ export default function Form({
 
         <div className="min-w-0">
           <h3 className="text-[15px] font-extrabold text-[#2055b5]">
-            {testimonials[0].name}
+            {testimonial.name}
           </h3>
 
           <p className="mt-0.5 text-[11px] font-medium text-slate-500">
-            {testimonials[0].role}
+            {testimonial.role}
           </p>
 
           <p className="text-[10px] text-slate-400">
-            {testimonials[0].location}
+            {testimonial.location}
           </p>
         </div>
       </div>
@@ -327,7 +311,7 @@ export default function Form({
       {/* STARS */}
 
       <div className="mt-3 flex gap-0.5 text-[22px] leading-none text-[#f36b0b]">
-        {Array.from({ length: testimonials[0].rating }).map((_, i) => (
+        {Array.from({ length: testimonial.rating }).map((_, i) => (
           <span key={i}>★</span>
         ))}
       </div>
@@ -335,7 +319,7 @@ export default function Form({
       {/* TESTIMONIAL TEXT */}
 
       <p className="mt-5 text-[12px] font-medium leading-[1.9] text-[#244a80] sm:text-[13px]">
-        {testimonials[0].message}
+        {testimonial.message}
       </p>
 
       {/* BRAND FOOTER */}
@@ -357,16 +341,29 @@ export default function Form({
     </motion.div>
   </div>
 
-  {/* BLUE BOTTOM BACKGROUND */}
-
-  <div className="absolute bottom-0 left-0 h-[22%] w-full bg-[#2055b5]" />
-
-  {/* BOTTOM LABEL */}
-
-  <div className="relative z-10 mt-9 text-center">
-    <p className="text-xs font-semibold tracking-wider text-white">
-      Trusted Retail Racking Solutions
-    </p>
+  <div className="relative z-10 mt-7 flex items-center justify-center gap-3">
+    <button
+      type="button"
+      aria-label="Previous testimonial"
+      onClick={() =>
+        setTestimonialIndex(
+          (index) => (index - 1 + testimonials.length) % testimonials.length
+        )
+      }
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2055b5]/30 bg-transparent text-[#2055b5] transition-colors hover:bg-[#2055b5] hover:text-white"
+    >
+      <ChevronLeft size={20} />
+    </button>
+    <button
+      type="button"
+      aria-label="Next testimonial"
+      onClick={() =>
+        setTestimonialIndex((index) => (index + 1) % testimonials.length)
+      }
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-[#2055b5]/30 bg-transparent text-[#2055b5] transition-colors hover:bg-[#2055b5] hover:text-white"
+    >
+      <ChevronRight size={20} />
+    </button>
   </div>
 </motion.div>
 

@@ -11,61 +11,25 @@ import {
   Grid3X3,
   Maximize,
   Store,
-  ShoppingCart,
-  Clock,
-  Handshake,
   MapPin,
 } from "lucide-react";
+import { raw } from "@/Data/product-source.mjs";
 
 const rackPrices = [
-  { name: "Wall rack, 5 shelves", size: "6 ft × 3 ft", price: "₹7,500", type: "wall" },
-  { name: "Wall rack, 6 shelves", size: "7 ft × 4 ft", price: "₹9,800", type: "wall" },
-  { name: "Double sided gondola", size: "5 ft × 3 ft", price: "₹11,500", type: "gondola" },
-  { name: "Fruit & vegetable rack", size: "3-tier, 4 ft", price: "₹8,900", type: "fruit" },
-  { name: "Heavy duty rack", size: "7 ft × 4 ft", price: "₹13,800", type: "heavy" },
-  { name: "Checkout counter", size: "4 ft", price: "₹18,500", type: "counter" },
+  { name: "Wall Rack, ", size: "6 ft × 3 ft", price: "₹4,000", type: "wall" },
+  { name: "Wall Mounted Rack, ", size: "7 ft × 4 ft", price: "₹2,500", type: "wall" },
+  { name: "Center Rack, ", size: "5 ft × 3 ft", price: "₹6,500", type: "gondola" },
+  { name: "Single Side Display Rack", size: "6 ft × 2 ft", price: "₹4,500", type: "wall" },
+   { name: "Cosmetic Display Rack", size: "6 ft × 2 ft", price: "₹5,500", type: "display" },
+  { name: "Corner Display Rack", size: "6 ft × 2 ft", price: "₹5,000", type: "wall" },  { name: "Heavy duty rack", size: "7 ft × 4 ft", price: "₹13,800", type: "heavy" },
 ];
 
-const storeTypes = [
-  {
-    category: "SMALL KIRANA",
-    area: "150–300 sq ft",
-    description: "4–6 wall racks + counter",
-    price: "₹75,000",
-    priceEnd: "– ₹1,20,000",
-    time: "1 day",
-    image: "/images/small-kirana.jpg",
-    icon: Store,
-  },
-  {
-    category: "LARGE KIRANA",
-    area: "300–600 sq ft",
-    description: "8–12 wall racks + 1 gondola run + counter",
-    price: "₹1,20,000",
-    priceEnd: "– ₹2,40,000",
-    time: "1–2 days",
-    image: "/images/large-kirana.jpg",
-    icon: Store,
-  },
-  {
-    category: "MINI SUPERMARKET",
-    area: "600–1,500 sq ft",
-    description: "15–25 wall racks + 2 gondola runs + fruit racks",
-    price: "₹2,40,000",
-    priceEnd: "– ₹5,50,000",
-    time: "2–3 days",
-    image: "/images/mini-supermarket.jpg",
-    icon: ShoppingCart,
-  },
-  {
-    category: "SUPERMARKET",
-    area: "1,500+ sq ft",
-    description: "Full layout with end caps and checkouts",
-    custom: true,
-    image: "/images/supermarket.jpg",
-    icon: Store,
-  },
-];
+const featuredProducts = raw.slice(0, 5).map((product) => ({
+  slug: product.slug,
+  title: product.title,
+  image: product.image,
+  price: "Custom Price",
+}));
 
 const fadeUp = {
   hidden: { opacity: 0, y: 18 },
@@ -108,11 +72,11 @@ function RackIllustration({ type }) {
 
 function StoreImage({ src, alt }) {
   return (
-    <div className="h-[125px] w-full shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:h-[130px] sm:w-[112px]">
+    <div className="h-[150px] w-full shrink-0 overflow-hidden rounded-xl bg-slate-100">
       <img
         src={src}
         alt={alt}
-        className="h-full w-full object-cover"
+        className="h-full w-full object-contain p-2"
         loading="lazy"
       />
     </div>
@@ -166,13 +130,13 @@ export default function RackPricingSection() {
                 className="mt-4 h-[4px] w-20 rounded-full bg-[#f36b0b]"
               />
 
-              <motion.p
+              {/* <motion.p
                 variants={fadeUp}
                 className="mt-4 max-w-[480px] text-sm leading-6 text-slate-600 sm:text-base"
               >
                 Transparent starting prices for common supermarket racks.
                 Delivery and installation anywhere in Delhi are included.
-              </motion.p>
+              </motion.p> */}
 
               {/* BENEFITS */}
 
@@ -242,9 +206,10 @@ export default function RackPricingSection() {
               <div className="absolute left-1/2 top-1/2 h-[85%] w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-100 blur-3xl" />
 
               <img
-                src="/images/supermarket-rack-hero.png"
+                src="/4 (13).webp"
                 alt="Supermarket display rack"
-                className="relative z-10 max-h-[390px] w-full object-contain drop-shadow-xl"
+                className="relative z-10 max-h-[490px] w-full
+                object-contain drop-shadow-xl"
               />
             </motion.div>
 
@@ -332,9 +297,9 @@ export default function RackPricingSection() {
             <div className="flex flex-col justify-center px-5 py-6 text-white lg:px-6">
               <Store size={38} strokeWidth={1.8} />
 
-              <h2 className="mt-5 text-2xl font-extrabold leading-tight">
+              <h2 className="mt-5 !text-2xl font-extrabold leading-tight !text-white  ">
                 What a Typical
-                <span className="block text-[#ff7900]">
+                <span className="block text-[#ff7900] !text-2xl">
                   Delhi Store Needs
                 </span>
               </h2>
@@ -344,96 +309,44 @@ export default function RackPricingSection() {
 
             {/* STORE CARDS */}
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-              {storeTypes.map((store, index) => {
-                const Icon = store.icon;
-
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+              {featuredProducts.map((product, index) => {
                 return (
                   <motion.div
-                    key={store.category}
+                    key={product.slug}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.45, delay: index * 0.08 }}
                     whileHover={{ y: -4 }}
-                    className="flex min-w-0 flex-col rounded-[19px] border border-slate-200 bg-white p-3 shadow-sm"
+                    className={`flex min-w-0 flex-col rounded-[19px] border border-slate-200 bg-white p-3 shadow-sm ${
+                      index === 4 ? "max-sm:hidden" : ""
+                    }`}
                   >
-                    {/* TOP */}
-
-                    <div className="flex items-start gap-3">
+                    <div className="flex flex-col ">
                       <StoreImage
-                        src={store.image}
-                        alt={store.category}
+                        src={product.image.startsWith("/") ? product.image : `/${product.image}`}
+                        alt={product.title}
                       />
 
-                      <div className="min-w-0 flex-1">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fff0e2] px-2 py-1 text-[9px] font-extrabold text-[#c85812]">
-                          <Icon size={13} />
-                          {store.category}
-                        </span>
-
-                        <h3 className="mt-2 text-lg font-extrabold leading-tight text-[#10294b]">
-                          {store.area}
-                        </h3>
-
-                        <p className="mt-2 text-[11px] leading-[1.5] text-slate-600">
-                          {store.description}
-                        </p>
-                      </div>
+                  
+                      <h3 className="!mt-3 text-base font-extrabold text-center 
+                      leading-tight text-[#10294b]">
+                        {product.title}
+                      </h3>
                     </div>
 
-                    {/* BOTTOM PRICE BOX */}
-
-                    <div className="mt-auto grid min-h-[68px] grid-cols-2 items-center rounded-xl bg-[#fff0e2] px-3 py-2.5">
-                      {store.custom ? (
-                        <div className="col-span-2 flex items-center justify-center gap-3">
-                          <Handshake
-                            size={28}
-                            className="shrink-0 text-[#f36b0b]"
-                          />
-                          <div>
-                            <p className="text-sm font-extrabold text-[#10294b]">
-                              Custom quote
-                            </p>
-                            <p className="text-xs font-medium text-slate-600">
-                              After site visit
-                            </p>
-                          </div>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="flex items-center gap-2">
-                            <Tag
-                              size={21}
-                              className="shrink-0 text-[#f36b0b]"
-                            />
-                            <div className="min-w-0">
-                              <p className="text-[11px] font-extrabold leading-4 text-[#10294b]">
-                                {store.price}
-                              </p>
-                              <p className="text-[10px] font-bold leading-4 text-[#10294b]">
-                                {store.priceEnd}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-2 border-l border-orange-300 pl-3">
-                            <Clock
-                              size={22}
-                              className="shrink-0 text-[#f36b0b]"
-                            />
-                            <div>
-                              <p className="text-[11px] font-extrabold leading-4 text-[#10294b]">
-                                Fitted in
-                              </p>
-                              <p className="text-[11px] font-extrabold leading-4 text-[#10294b]">
-                                {store.time}
-                              </p>
-                            </div>
-                          </div>
-                        </>
-                      )}
-                    </div>
+                    <a
+                      href={`https://wa.me/918587901795?text=${encodeURIComponent(
+                        `Hello, I would like a custom price for ${product.title}.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-auto inline-flex items-center justify-between gap-2 rounded-xl bg-[#fff0e2] px-3 py-2.5 text-sm font-extrabold text-[#10294b] transition-colors hover:bg-[#ff7900] hover:text-white"
+                    >
+                      Get {product.price}
+                      <ArrowRight size={17} />
+                    </a>
                   </motion.div>
                 );
               })}

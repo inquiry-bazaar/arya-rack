@@ -329,7 +329,8 @@ export default function About() {
         />
       </motion.svg>
 
-      <div className="relative mx-auto grid max-w-[1920px] lg:grid-cols-[47.2%_1fr]">
+      <div className="relative mx-auto grid max-w-[1920px] 
+      lg:grid-cols-[47.2%_1fr] sm:py-3 py-10">
         {/* ============================================================ */}
         {/*  LEFT: COLLAGE                                                */}
         {/* ============================================================ */}
