@@ -1,8 +1,11 @@
 "use client";
 
+import Categories from "@/components/Categories";
 import Form from "@/components/Form";
 import Price from "@/components/Price";
+import Products from "@/components/Products";
 import { openInquiryWhatsApp, sendInquiry } from "@/lib/inquiries";
+import { ArrowUpRight, Building2, Mail, MapPin, Phone } from "lucide-react";
 
 /* ------------------------------------------------------------------
    Delhi city page – redesigned UI components (React + Tailwind, no CSS file)
@@ -60,7 +63,7 @@ const nearbyCities = [
 ------------------------------------------------------------------- */
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]";
-const wrap = "mx-auto w-full max-w-[1200px] px-4 sm:px-6";
+const wrap = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 const sectionPad = "py-14 sm:py-16 lg:py-20";
 const head = "font-['Outfit',sans-serif] text-[#202A35]";
 const h2 = `${head} m-0 text-[clamp(28px,3vw,40px)] font-bold leading-[1.15] tracking-tight`;
@@ -120,7 +123,8 @@ const Icon = ({ children, size = 20, stroke = "#F97316", width = 2.4, className 
 const SectionHead = ({ kicker, title, intro }) => (
   <div className="flex max-w-[820px] flex-col gap-4">
     {kicker && (
-      <span className="inline-block w-fit -skew-x-12 bg-[#202A35] px-3.5 py-1">
+      <span className="inline-block w-fit -skew-x-12 bg-[#202A35] px-3.5 
+      py-1">
         <span className="inline-block skew-x-12 text-sm font-bold text-white">{kicker}</span>
       </span>
     )}
@@ -181,12 +185,12 @@ export function Header({ data = siteData }) {
             <span className="text-[12.5px] font-medium text-gray-500">{data.brandTagline}</span>
           </span>
         </a>
-        <nav aria-label="Main" className="order-3 flex w-full flex-wrap gap-x-5 gap-y-1 text-[14px] font-medium lg:order-none lg:w-auto lg:gap-x-6">
+        <nav aria-label="Main" className="order-3 flex w-full flex-wrap gap-x-5 gap-y-1 text-[14px] font-medium max-md:flex-nowrap max-md:overflow-x-auto max-md:pb-1 lg:order-none lg:w-auto lg:gap-x-6">
           {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className={`relative py-2.5 text-[#202A35] no-underline after:absolute after:bottom-1 after:left-0 after:h-[3px] after:w-0 after:-skew-x-12 after:bg-[#F97316] after:transition-all hover:after:w-full motion-reduce:after:transition-none ${focus}`}
+              className={`relative whitespace-nowrap py-2.5 text-[#202A35] no-underline after:absolute after:bottom-1 after:left-0 after:h-[3px] after:w-0 after:-skew-x-12 after:bg-[#F97316] after:transition-all hover:after:w-full motion-reduce:after:transition-none ${focus}`}
             >
               {l.label}
             </a>
@@ -344,7 +348,7 @@ export function Hero({ data = siteData, onSubmit }) {
         <div className="absolute left-0 top-0 h-full w-[5px] bg-[#F97316]" />
       </div>
 
-      <div className={`${wrap} py-10 sm:py-14 lg:py-[20px]`}>
+      <div className={`${wrap} gap-7 py-[38px] pb-[42px] sm:py-14 lg:gap-8 lg:py-[20px]`}>
         <div className="grid grid-cols-1 items-center gap-9 lg:grid-cols-[1fr_0.95fr_0.88fr] lg:gap-8">
 
           {/* LEFT CONTENT */}
@@ -492,6 +496,82 @@ export function Hero({ data = siteData, onSubmit }) {
 
 
 /* ------------------------------------------------------------------
+   4A. DELHI TRUST STRIP
+------------------------------------------------------------------- */
+export function DelhiTrustStrip() {
+  const items = [
+    ["116+", "Rack Designs"],
+    ["GST", "Invoice Available"],
+    ["15+", "Experiance"],
+    ["Delhi", "Delivery & Installation"],
+  ];
+
+  return (
+    <section
+      className="relative overflow-hidden border-y border-gray-100 
+      bg-gradient-to-br from-[#FFF9F5] via-white to-[#FFF3E9] py-8 
+      sm:py-10"
+      aria-label="Arya Industry Delhi rack highlights"
+    >
+      <div className={`${wrap} relative`}>
+       
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {items.map(([value, label], index) => (
+            <div
+              key={label}
+              className="group relative flex min-h-[145px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-orange-100/80 bg-white px-3 py-5 text-center shadow-[0_4px_20px_rgba(32,42,53,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-[0_12px_30px_rgba(249,115,22,0.10)] sm:min-h-[165px] sm:py-6"
+            >
+              <div className="absolute right-0 top-0 h-16 w-16 translate-x-7 -translate-y-7 rounded-full bg-orange-50 transition-transform duration-500 group-hover:scale-[2.5]" />
+
+              <span className="relative mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1E7] text-[#F97316] transition-all duration-300 group-hover:rotate-[-6deg] group-hover:bg-[#F97316] group-hover:text-white">
+                <Icon size={20} stroke="currentColor" width={2.2}>
+                  {index === 0 && (
+                    <>
+                      <path d="M4 20V7l8-4 8 4v13" />
+                      <path d="M8 20v-8h8v8" />
+                    </>
+                  )}
+                  {index === 1 && (
+                    <>
+                      <path d="M5 3h14v18H5z" />
+                      <path d="M8 7h8M8 11h8M8 15h5" />
+                    </>
+                  )}
+                  {index === 2 && (
+                    <>
+                      <path d="M3 21h18M5 21V8l7-5 7 5v13" />
+                      <path d="M9 21v-6h6v6" />
+                    </>
+                  )}
+                  {index === 3 && (
+                    <>
+                      <path d="M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12z" />
+                      <circle cx="12" cy="9" r="2" />
+                    </>
+                  )}
+                </Icon>
+              </span>
+
+              <b className="relative font-['Outfit',sans-serif] text-2xl font-bold leading-none text-[#202A35] sm:text-3xl">
+                {value}
+              </b>
+
+              <span className="relative mt-2 text-xs font-medium leading-5 text-gray-500 sm:text-sm">
+                {label}
+              </span>
+
+              <span className="absolute bottom-0 left-1/2 h-[3px] w-0 -translate-x-1/2 rounded-full bg-[#F97316] transition-all duration-300 group-hover:w-1/2" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+/* ------------------------------------------------------------------
    5. MATERIALS TABLE
 ------------------------------------------------------------------- */
 const materials = [
@@ -561,27 +641,36 @@ export function SizesTable({ rows = sizes }) {
           title="Standard Display Rack Sizes"
           intro="These sizes fit most Delhi shops and are the quickest for us to make. Any other size is made to order."
         />
-        <div className={tableWrap}>
-          <table className="w-full min-w-[680px] border-collapse text-[15px]">
-            <thead>
-              <tr className={thead}>
-                {["Display rack", "Height", "Width", "Depth", "Shelves"].map((h) => (
-                  <th key={h} scope="col" className={th}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r[0]} className={row}>
-                  {r.map((cell, i) => (
-                    <td key={i} className={i === 0 ? `${td} font-semibold text-[#202A35]` : td}>
-                      {cell}
-                    </td>
+        <div className="grid items-stretch gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className={tableWrap}>
+            <table className="w-full min-w-[680px] border-collapse text-[15px]">
+              <thead>
+                <tr className={thead}>
+                  {["Display rack", "Height", "Width", "Depth", "Shelves"].map((h) => (
+                    <th key={h} scope="col" className={th}>{h}</th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r[0]} className={row}>
+                    {r.map((cell, i) => (
+                      <td key={i} className={i === 0 ? `${td} font-semibold text-[#202A35]` : td}>
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="flex min-h-[300px] items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-[#F8F8F8] p-5">
+            <img
+              src="/ms-supermarket-display-rack-500x500.webp"
+              alt="Standard supermarket display rack for Delhi stores"
+              className="h-full max-h-[340px] w-full object-contain"
+            />
+          </div>
         </div>
         <div className="flex items-start gap-4 rounded-xl border border-gray-200 border-l-4 border-l-[#202A35] bg-white px-5 py-4 shadow-[0_6px_18px_rgba(11,34,83,0.06)]">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#202A35]">
@@ -714,7 +803,7 @@ export function PriceList({ data = siteData, rows = prices }) {
           <Cta href="#delhi-quote" size="lg">Get the Exact Price</Cta>
         </div>
         <div className={`${tableWrap} min-w-0 flex-[1.4_1_520px]`}>
-          <table className="w-full min-w-[480px] border-collapse text-[15px]">
+          <table className="w-full min-w-[480px] max-md:min-w-[640px] border-collapse text-[15px]">
             <thead>
               <tr className={thead}>
                 <th scope="col" className={th}>Display rack</th>
@@ -758,14 +847,19 @@ export function DeliveryAreas({ items = areas }) {
           title="Display Racks Delivered Across Delhi"
           intro="From the wholesale markets of Old Delhi to the newest shops in Dwarka. Delivery times are counted from order confirmation."
         />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {items.map((a) => (
             <div key={a.name} className={card}>
               <ShelfLip />
               <div className="flex flex-col gap-2.5 p-5">
                 <h3 className={h3}>{a.name}</h3>
-                <p className="m-0 text-[14.5px] text-gray-500">{a.places}</p>
-                <span className="text-[13.5px] font-semibold text-[#F97316]">Delivery: {a.days}</span>
+                <p className="m-0 text-[14.5px] text-gray-500">
+                  {a.places}
+                </p>
+                <span className="text-[13.5px] font-semibold text-[#F97316]">
+                  Delivery: {a.days}
+                </span>
               </div>
             </div>
           ))}
@@ -872,7 +966,7 @@ const faqs = (d) => [
 export function Faqs({ data = siteData }) {
   return (
     <section id="delhi-faqs" className="bg-[#F4F5F6]">
-      <div className={`${wrap} ${sectionPad} flex max-w-[900px] flex-col gap-8`}>
+      <div className={`${wrap} ${sectionPad} flex w-full flex-col gap-8`}>
         <h2 className={`${h2} text-center`}>Display Racks in Delhi: FAQs</h2>
         <div className="flex flex-col gap-3">
           {faqs(data).map(([q, a], i) => (
@@ -882,9 +976,9 @@ export function Faqs({ data = siteData }) {
               open={i === 0}
             >
               <summary
-                className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden ${focus}`}
+                className={`flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden ${focus}`}
               >
-                <h3 className={h3}>{q}</h3>
+                <h3 className={`${h3} max-md:text-[15px] max-md:leading-[1.4]`}>{q}</h3>
                 <span aria-hidden="true" className="flex h-8 w-8 shrink-0 -skew-x-12 items-center justify-center bg-[#202A35]">
                   <span className="inline-block skew-x-12 text-xl font-bold leading-none text-white transition-transform group-open:rotate-45 motion-reduce:transition-none">
                     +
@@ -970,7 +1064,107 @@ export function FinalCta({ data = siteData, cities = nearbyCities }) {
 }
 
 /* ------------------------------------------------------------------
-   14. FLOATING CALL + WHATSAPP BUTTONS
+   14. FIND US (contact-us page location section)
+------------------------------------------------------------------- */
+export function FindUs({ data = siteData }) {
+  const placeQuery = encodeURIComponent(
+    "Arya Industry Supermarket Rack, Slotted Angle Rack and Shopping Trolley Manufacturer, Nangli Sakrawati, New Delhi 110043"
+  );
+  const mapSrc = `https://www.google.com/maps?q=${placeQuery}&z=15&hl=en&output=embed`;
+  const mapViewUrl = `https://www.google.com/maps/search/?api=1&query=${placeQuery}`;
+  const mapDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${placeQuery}`;
+
+  return (
+    <section className="bg-[#F5F6F3] px-4 py-14 sm:px-10 sm:py-8 
+    lg:px-16 lg:py-14">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F97316]">
+              Find Us
+            </span>
+            <h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">
+              Let&apos;s Connect <span className="text-[#F97316]">In Person.</span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-7 text-slate-500">
+            Connect with Arya Industry to discuss your retail display rack requirements
+            and explore our solutions.
+          </p>
+        </div>
+
+        <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl lg:grid-cols-[1fr_360px]">
+          <div className="relative h-[350px] sm:h-[480px]">
+            <iframe
+              title="Arya Industry Google Map Location"
+              src={mapSrc}
+              width="100%"
+              height="100%"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+              className="absolute inset-0 h-full w-full border-0"
+            />
+          </div>
+
+          <div className="flex flex-col justify-center bg-[#071D49] p-6 text-white sm:p-12">
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#F97316]">
+              <Building2 size={27} />
+            </div>
+            <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
+              Arya Industry
+            </p>
+            <h3 className="mt-3 text-2xl font-extrabold !text-white sm:text-3xl">
+              Your Retail Display Partner.
+            </h3>
+            <p className="mt-5 text-sm leading-8 !text-white">
+              Ground Floor Plot AT Kh No-13, 18/1 And 8 G,
+              Near Coca-Cola Factory, Najafgarh,
+              South West Delhi - 110043.
+            </p>
+            <div className="my-8 h-px bg-white/15" />
+            <a
+              href={data.phoneHref}
+              className="flex items-center gap-3 text-sm font-semibold transition hover:text-orange-400"
+            >
+              <Phone size={20} className="shrink-0 text-[#F97316]" />
+              {data.phone}
+            </a>
+            <a
+              href={`mailto:${data.email}`}
+              className="mt-6 flex items-center gap-3 break-all text-sm font-semibold transition hover:text-orange-400"
+            >
+              <Mail size={20} className="shrink-0 text-[#F97316]" />
+              {data.email}
+            </a>
+            <a
+              href={mapViewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 flex items-center gap-3 text-sm font-semibold transition hover:text-orange-400"
+            >
+              <MapPin size={20} className="shrink-0 text-[#F97316]" />
+              View on Google Maps
+            </a>
+            <a
+              href={mapDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl bg-[#F97316] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#E4560A]"
+            >
+              <MapPin size={19} />
+              Get Directions
+              <ArrowUpRight size={18} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------
+   15. FLOATING CALL + WHATSAPP BUTTONS
 ------------------------------------------------------------------- */
 export function SiteFooter({ data = siteData }) {
   return (
@@ -1011,7 +1205,7 @@ export function SiteFooter({ data = siteData }) {
 
 export function WhatsAppButton({ data = siteData }) {
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 max-md:bottom-3 max-md:right-3">
       <a
         href={data.phoneHref}
         aria-label={`Call ${data.phone}`}
@@ -1024,7 +1218,7 @@ export function WhatsAppButton({ data = siteData }) {
       <a
         href={data.whatsappHref}
         aria-label="Chat with us on WhatsApp"
-        className={`inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#202A35] px-5 text-[15px] font-bold text-white no-underline shadow-[0_8px_24px_rgba(11,34,83,0.3)] ring-2 ring-[#F97316] transition-colors hover:bg-[#F97316] hover:text-white motion-reduce:transition-none ${focus}`}
+        className={`inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#202A35] px-5 text-[15px] font-bold text-white no-underline max-[420px]:min-h-[46px] max-[420px]:px-[14px] max-[420px]:text-[13px] shadow-[0_8px_24px_rgba(11,34,83,0.3)] ring-2 ring-[#F97316] transition-colors hover:bg-[#F97316] hover:text-white motion-reduce:transition-none ${focus}`}
       >
         <Icon stroke="#ffffff">
           <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z" />
@@ -1068,47 +1262,10 @@ export default function DelhiPage({ data = siteData, onQuoteSubmit }) {
   };
 
   return (
-    <div className="delhi-page bg-white font-['Inter',system-ui,sans-serif] text-base leading-relaxed text-gray-900">
-      <style jsx global>{`
-        .delhi-page { width: 100%; overflow-x: clip; }
-        .delhi-page img, .delhi-page svg, .delhi-page iframe { max-width: 100%; }
-        .delhi-page table { white-space: normal; }
-        .delhi-page a, .delhi-page button { -webkit-tap-highlight-color: transparent; }
-        @media (max-width: 767px) {
-          .delhi-page h1 { font-size: clamp(32px, 9vw, 44px); }
-          .delhi-page h2 { overflow-wrap: anywhere; }
-          .delhi-page section { scroll-margin-top: 16px; }
-          .delhi-page .overflow-x-auto { max-width: 100%; -webkit-overflow-scrolling: touch; }
-          .delhi-page .overflow-x-auto table { min-width: 640px; }
-          .delhi-page #delhi-quote > div { gap: 28px; padding-top: 38px; padding-bottom: 42px; }
-          .delhi-page header nav { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
-          .delhi-page header nav a { white-space: nowrap; }
-          .delhi-page #delhi-quote form { max-width: 100%; }
-          .delhi-page #delhi-quote form > div:last-child { gap: 12px; }
-          .delhi-page #delhi-quote form { width: 100%; }
-          .delhi-page #delhi-quote form > div:last-child { padding: 18px; }
-          .delhi-page #delhi-quality ol { grid-template-columns: minmax(0, 1fr); }
-          .delhi-page #delhi-projects > div > div:last-child { grid-template-columns: minmax(0, 1fr); }
-          .delhi-page #delhi-projects article { min-width: 0; }
-          .delhi-page #delhi-prices > div { gap: 24px; }
-          .delhi-page #delhi-prices > div > div { min-width: 0; }
-          .delhi-page #delhi-areas > div > div:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-          .delhi-page #delhi-faqs summary { align-items: flex-start; }
-          .delhi-page #delhi-faqs summary h3 { font-size: 15px; line-height: 1.4; }
-          .delhi-page .fixed.bottom-5.right-5 { right: 12px; bottom: 12px; }
-        }
-        @media (max-width: 420px) {
-          .delhi-page #delhi-areas > div > div:last-child { grid-template-columns: 1fr; }
-          .delhi-page #delhi-quote h1 { line-height: 1.08; }
-          .delhi-page #delhi-quote .text-[19px] { font-size: 16px; }
-          .delhi-page #delhi-quote form > div:first-child { padding: 18px; }
-          .delhi-page #delhi-quote form > div:last-child { padding: 16px; }
-          .delhi-page #delhi-quote form input, .delhi-page #delhi-quote form select { width: 100%; min-width: 0; }
-          .delhi-page .fixed.bottom-5.right-5 a:last-child { min-height: 46px; padding-left: 14px; padding-right: 14px; font-size: 13px; }
-        }
-      `}</style>
-     
-      <Hero data={data} onSubmit={handleQuoteSubmit} />
+    <div className="delhi-page w-full overflow-x-clip bg-white font-['Inter',system-ui,sans-serif] text-base leading-relaxed text-gray-900 [&_img]:max-w-full [&_svg]:max-w-full [&_iframe]:max-w-full [&_table]:whitespace-normal [&_a]:[-webkit-tap-highlight-color:transparent] [&_button]:[-webkit-tap-highlight-color:transparent] [&_section]:scroll-mt-4 [&_.overflow-x-auto]:max-w-full">
+<Hero data={data} onSubmit={handleQuoteSubmit} />
+      <DelhiTrustStrip />
+     <Products/>
       <MaterialsTable />
       <Price/>
       {/* <SizesTable /> */}
@@ -1118,7 +1275,8 @@ export default function DelhiPage({ data = siteData, onQuoteSubmit }) {
       <Projects />
       <Form/>
       <Faqs data={data} />
-      <FinalCta data={data} />
+      {/* <FinalCta data={data} /> */}
+      <FindUs data={data} />
       {/* <SiteFooter data={data} />
       <WhatsAppButton data={data} /> */}
     </div>
