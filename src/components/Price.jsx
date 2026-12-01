@@ -119,7 +119,7 @@ function StoreImage({ src, alt }) {
   );
 }
 
-export default function RackPricingSection() {
+export default function Price() {
   return (
     <section className="relative w-full overflow-hidden bg-[#f7f8fa]">
 

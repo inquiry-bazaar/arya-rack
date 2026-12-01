@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  Phone,
+ Phone,
   Mail,
   MapPin,
   MessageCircle,
@@ -19,7 +19,7 @@ import {
   ShieldCheck,
   Factory,
   PackageCheck,
-} from "lucide-react";
+} from "lucide-react"; 
 import Popup from "@/components/Popup";
 import { openInquiryWhatsApp, sendInquiry } from "@/lib/inquiries";
 
@@ -44,6 +44,19 @@ const products = [
 ];
 
 const GOOGLE_BUSINESS_URL = "https://maps.app.goo.gl/tZeM2MWPVeogfQP29";
+
+const PLACE_QUERY =
+  "Arya Industry Supermarket Rack, Slotted Angle Rack and Shopping Trolley Manufacturer, Nangli Sakrawati, New Delhi 110043";
+
+const MAP_ZOOM = 15;
+
+const MAP_QUERY = encodeURIComponent(PLACE_QUERY);
+
+const MAP_SRC = `https://www.google.com/maps?q=${MAP_QUERY}&z=${MAP_ZOOM}&hl=en&output=embed`;
+
+const MAP_VIEW_URL = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
+
+const MAP_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${MAP_QUERY}`;
 
 const contactDetails = [
   {
@@ -410,43 +423,46 @@ export default function Contact() {
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F26A12]">
           Find Us
         </span>
+
         <h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">
-          Let&apos;s Connect <span className="text-[#F26A12]">In Person.</span>
+          Let's Connect <span className="text-[#F26A12]">In Person.</span>
         </h2>
       </div>
 
       <p className="max-w-md text-sm leading-7 text-slate-500">
-        Connect with Arya Insulation to discuss your retail display
+        Connect with Arya Industry to discuss your retail display
         rack requirements and explore our solutions.
       </p>
     </div>
 
-    <div className="grid overflow-hidden bg-white shadow-xl lg:grid-cols-[1fr_360px]">
+    <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl lg:grid-cols-[1fr_360px]">
 
-      {/* GOOGLE MAP IFRAME */}
-      <div className="relative h-[320px] sm:h-[480px]">
+      {/* GOOGLE MAP */}
+      <div className="relative h-[350px] sm:h-[480px]">
+
         <iframe
-          src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d224146.35148607552!2d76.995778!3d28.621167!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDM3JzE2LjIiTiA3NsKwNTknNDQuOCJF!5e0!3m2!1sen!2sus!4v1795259569576!5m2!1sen!2sus"
+          title="Arya Industry Google Map Location"
+          src={MAP_SRC}
           width="100%"
           height="100%"
-          style={{ border: 0 }}
+          style={{ border: 0, display: "block" }}
           loading="lazy"
           allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
-          title="Arya Insulation Location"
           className="absolute inset-0 h-full w-full"
         />
+
       </div>
 
       {/* LOCATION INFORMATION */}
       <div className="flex flex-col justify-center bg-[#071D49] p-6 text-white sm:p-12">
 
-        <div className="flex h-14 w-14 items-center justify-center bg-[#F26A12]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#F26A12]">
           <Building2 size={27} />
         </div>
 
-        <p className="mt-9 text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
-          Arya Insulation
+        <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
+          Arya Industry
         </p>
 
         <h3 className="mt-3 text-2xl font-extrabold !text-white sm:text-3xl">
@@ -454,36 +470,48 @@ export default function Contact() {
         </h3>
 
         <p className="mt-5 text-sm leading-8 !text-white">
-          Get in touch with our team for product information,
-          customized rack solutions and business inquiries.
+          Ground Floor Plot AT Kh No-13, 18/1 And 8 G,
+          Near Coca-Cola Factory, Najafgarh,
+          South West Delhi - 110043.
         </p>
 
         <div className="my-8 h-px bg-white/15" />
 
         <a
           href="tel:+918587901795"
-          className="flex items-center gap-3 text-sm font-semibold transition hover:text-orange-400 sm:gap-4"
+          className="flex items-center gap-3 text-sm font-semibold transition hover:text-orange-400"
         >
-          <Phone size={20} className="text-[#F26A12]" />
+          <Phone size={20} className="shrink-0 text-[#F26A12]" />
           +91 8587901795
         </a>
 
         <a
           href="mailto:aryaindustry36@gmail.com"
-          className="mt-6 flex items-center gap-4 break-all text-sm font-semibold transition hover:text-orange-400"
+          className="mt-6 flex items-center gap-3 break-all text-sm font-semibold transition hover:text-orange-400"
         >
           <Mail size={20} className="shrink-0 text-[#F26A12]" />
           aryaindustry36@gmail.com
         </a>
 
         <a
-          href={GOOGLE_BUSINESS_URL}
+          href={MAP_VIEW_URL}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="mt-6 flex items-center gap-3 text-sm font-semibold transition hover:text-orange-400"
         >
           <MapPin size={20} className="shrink-0 text-[#F26A12]" />
-          View location on Google Maps
+          View on Google Maps
+        </a>
+
+        <a
+          href={MAP_DIRECTIONS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl bg-[#F26A12] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#E4560A]"
+        >
+          <MapPin size={19} />
+          Get Directions
+          <ArrowUpRight size={18} />
         </a>
 
       </div>
