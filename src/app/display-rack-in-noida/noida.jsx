@@ -1,10 +1,9 @@
 "use client";
 
 import Categories from "@/components/Categories";
-import Form from "@/components/Form";
+import ContactInquiryForm from "@/components/ContactInquiryForm";
 import Price from "@/components/Price";
 import Products from "@/components/Products";
-import { openInquiryWhatsApp, sendInquiry } from "@/lib/inquiries";
 import { ArrowUpRight, Building2, Mail, MapPin, Phone } from "lucide-react";
 
 /* ------------------------------------------------------------------
@@ -156,77 +155,6 @@ export function TopBar({ data = siteData }) {
   );
 }
 
-/* ------------------------------------------------------------------
-   2. HEADER
-------------------------------------------------------------------- */
-const navLinks = [
-  { label: "Materials", href: "#noida-materials" },
-  { label: "Sizes", href: "#noida-sizes" },
-  { label: "Quality Checks", href: "#noida-quality" },
-  { label: "Prices", href: "#noida-prices" },
-  { label: "FAQs", href: "#noida-faqs" },
-];
-
-export function Header({ data = siteData }) {
-  return (
-    <header className="bg-white">
-      <div className={`${wrap} flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-3 sm:py-4`}>
-        <a href="/" className={`flex items-center gap-3 no-underline ${focus}`}>
-          <span className="flex h-11 w-11 -skew-x-6 items-center justify-center rounded-lg bg-[#202A35] ring-2 ring-[#F97316]">
-            <Icon size={24} width={2} stroke="#ffffff">
-              <path d="M5 3v18" />
-              <path d="M19 3v18" />
-              <path d="M5 8h14" />
-              <path d="M5 13h14" />
-              <path d="M5 18h14" />
-            </Icon>
-          </span>
-          <span className="flex flex-col leading-[1.15]">
-            <span className={`${head} text-[22px] font-bold`}>{data.brand}</span>
-            <span className="text-[12.5px] font-medium text-gray-500">{data.brandTagline}</span>
-          </span>
-        </a>
-        <nav aria-label="Main" className="order-3 flex w-full flex-wrap gap-x-5 gap-y-1 text-[14px] font-medium max-md:flex-nowrap max-md:overflow-x-auto max-md:pb-1 lg:order-none lg:w-auto lg:gap-x-6">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className={`relative whitespace-nowrap py-2.5 text-[#202A35] no-underline after:absolute after:bottom-1 after:left-0 after:h-[3px] after:w-0 after:-skew-x-12 after:bg-[#F97316] after:transition-all hover:after:w-full motion-reduce:after:transition-none ${focus}`}
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <div className="flex flex-wrap gap-3 max-sm:w-full">
-          <Cta href={data.phoneHref} variant="outline" className="max-sm:flex-1">
-            Call {data.phone}
-          </Cta>
-          <Cta href="#noida-quote" className="max-sm:flex-1">
-            Get Free Quote
-          </Cta>
-        </div>
-      </div>
-    </header>
-  );
-}
-
-/* ------------------------------------------------------------------
-   3. BREADCRUMB
-------------------------------------------------------------------- */
-export function Breadcrumb() {
-  const link = "text-gray-500 hover:text-[#202A35]";
-  return (
-    <nav aria-label="Breadcrumb" className="border-y border-gray-200 bg-white">
-      <ol className={`${wrap} m-0 flex list-none flex-wrap gap-2 py-2.5 text-[13.5px] text-gray-500`}>
-        <li><a href="/" className={link}>Home</a></li>
-        <li aria-hidden="true" className="text-gray-400">/</li>
-        <li><a href="/display-racks/" className={link}>Display Racks</a></li>
-        <li aria-hidden="true" className="text-gray-400">/</li>
-        <li aria-current="page" className="font-semibold text-[#202A35]">Noida</li>
-      </ol>
-    </nav>
-  );
-}
 
 /* ------------------------------------------------------------------
    4. HERO + QUOTE FORM
@@ -336,161 +264,123 @@ function HeroRackVisual({ image }) {
 }
 
 
+
+
 export function Hero({ data = siteData, onSubmit }) {
   return (
     <section
       id="noida-quote"
-      className="relative isolate overflow-hidden bg-[#F1F2F3]"
+      className="relative isolate overflow-hidden bg-[#09243B] text-white"
     >
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full bg-white/70 blur-3xl" />
-        <div className="absolute -bottom-40 left-[25%] h-[350px] w-[350px] rounded-full bg-[#E5E7E9] blur-3xl" />
-        <div className="absolute left-0 top-0 h-full w-[5px] bg-[#F97316]" />
-      </div>
+      {/* Background */}
+      <div
+        className="absolute inset-0 -z-20 bg-cover bg-center"
+        style={{
+          backgroundImage: `url(${data.heroBackground || "/images/supermarket-rack-bg.webp"})`,
+        }}
+      />
 
-      <div className={`${wrap} gap-7 py-[38px] pb-[42px] sm:py-14 lg:gap-8 lg:py-[20px]`}>
-        <div className="grid grid-cols-1 items-center gap-9 lg:grid-cols-[1fr_0.95fr_0.88fr] lg:gap-8">
+      {/* Navy overlay */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#09243B]/95
+       via-[#09243B]/85 to-[#09243B]/75" />
+
+      {/* Decorative shapes */}
+      <div className="pointer-events-none absolute -right-32 -top-48 -z-10 h-[550px] w-[550px] rounded-full border-[55px] border-[#F97316]/10" />
+      <div className="pointer-events-none absolute bottom-[-150px] left-[-100px] -z-10 w-[700px] rotate-[-8deg] rounded-[50%] border-t-[12px] border-[#F97316]" />
+
+    <div className={`${wrap} relative pt-8 pb-7 sm:pt-12 sm:pb-0 lg:pt-10 lg:pb-10`}>
+     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:items-start lg:gap-5">
 
           {/* LEFT CONTENT */}
-          <div className="order-1 flex min-w-0 flex-col items-start gap-5 lg:gap-6">
+          <div className="relative z-10 flex min-w-0 flex-col items-start gap-5 lg:gap-6">
 
-            {/* Location badge */}
-            <span className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#343D47] shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-[#F97316]" />
-              Display Rack Manufacturer · Noida
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md">
+              <span className="text-lg text-[#F97316]">●</span>
+              Display Rack Manufacturer in Noida
             </span>
 
-            {/* Heading */}
-            <div className="space-y-3">
-              <h1 className="m-0 font-['Outfit',sans-serif] text-[clamp(36px,4vw,58px)] font-bold leading-[1.06] tracking-tight text-[#202A35]">
+            <div>
+              <h1 className="m-0 font-['Outfit',sans-serif] !text-[clamp(36px,4vw,38px)] 
+              font-extrabold leading-[1.06] tracking-tight !text-white">
                 Display Rack
-                <span className="mt-1 inline-block border-b-[5px] border-[#F97316] pb-1 text-[#F97316]">
-                  in Noida
+                <span className="block">
+                  Manufacturer & Supplier
                 </span>
-                <span className="mt-2 block text-[clamp(21px,2.1vw,29px)] font-semibold text-[#202A35]">
-                  Manufacturer &amp; Supplier
+                <span className="relative mt-1 inline-block text-[#F97316]">
+                  in Noida
+                  <span className="absolute -bottom-1 left-0 h-[5px] w-[75%] rounded-full bg-[#F97316]" />
                 </span>
               </h1>
 
-              <p className="max-w-[470px] text-[16px] leading-7 text-[#626B74] sm:text-[17px]">
-                Looking for a quality display rack in Noida? Explore durable and
-                customizable display racks in steel, wood-laminate, glass and wire
-                for retail shops, supermarkets, grocery stores and showrooms.
+              <p className="mt-6 max-w-[530px] text-[15px] font-medium leading-7 text-white/90 sm:text-[17px]">
+                Looking for a quality display rack in Noida? Explore durable
+                and customizable display racks in steel, wood-laminate, glass
+                and wire for retail shops, supermarkets, grocery stores and
+                showrooms.
               </p>
             </div>
 
             {/* Features */}
-            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
-
+            <div className="grid w-full grid-cols-2 gap-3">
               {heroPoints(data).map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-3"
+                  className="flex min-h-[66px] items-center gap-2.5 rounded-xl border border-white/25 bg-white/[0.09] px-3 py-3 backdrop-blur-md"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm">
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#F97316"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="m5 12 4 4L19 6" />
-                    </svg>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F97316] text-lg font-bold text-white">
+                    ✓
                   </span>
-
-                  <span className="pt-0.5 text-[13px] font-medium leading-5 text-[#424B55]">
+                  <span className="text-[12px] font-semibold leading-5 text-white sm:text-[13px]">
                     {item}
                   </span>
                 </div>
               ))}
-
             </div>
 
             {/* CTA */}
-            <div className="flex w-full flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap gap-3">
               <a
-                href="#noida-quote"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#F97316] px-6 text-sm font-bold text-white shadow-[0_8px_20px_rgba(249,115,22,0.2)] transition hover:bg-[#EA580C]"
+                href="#noida-quote-form"
+                className="inline-flex min-h-[50px] items-center gap-3 rounded-xl bg-[#F97316] px-6 text-sm font-bold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#EA580C]"
               >
                 Get Free Quote
-                <span>→</span>
+                <span className="text-xl">→</span>
               </a>
 
               <a
                 href={data.phoneHref}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-gray-300 bg-white px-5 text-sm font-semibold text-[#202A35] transition hover:border-[#F97316]"
+                className="inline-flex min-h-[50px] items-center gap-2 rounded-xl border border-white/50 bg-white/10 px-6 text-sm font-bold text-white backdrop-blur transition hover:bg-white hover:text-[#09243B]"
               >
-                Call Us
+                Call Us Now
               </a>
             </div>
 
-            {/* Trust text */}
-            <div className="flex flex-wrap items-center gap-2 border-t border-gray-300 pt-4 text-[12px] text-gray-500">
-              <span className="font-bold text-[#202A35]">
-                Arya Insulation
-              </span>
-              <span>•</span>
-              <span>Display Racks & Shop Fixtures</span>
-            </div>
-
-          </div>
-
-          {/* CENTER PRODUCT IMAGE */}
-          <div className="order-2 relative flex min-w-0 items-center justify-center">
-
-            <div className="relative w-full overflow-hidden rounded-[24px] border border-white bg-gradient-to-br from-[#E5E7E9] via-[#F8F8F8] to-[#E1E3E5] px-3 py-7 shadow-[0_18px_45px_rgba(32,42,53,0.09)] sm:px-5 sm:py-9">
-
-              {/* Decorative background */}
-              <div className="pointer-events-none absolute inset-0 opacity-40">
-                <div className="absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gray-400/40" />
-                <div className="absolute left-1/2 top-1/2 h-[220px] w-[220px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gray-400/40" />
-              </div>
-
-              {/* Product */}
-              <div className="relative z-10 mx-auto w-full max-w-[430px]">
-                <HeroRackVisual image={data.heroImage} />
-              </div>
-
-              {/* Floating label */}
-              <div className="absolute bottom-5 left-5 z-20 rounded-xl border border-gray-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
-                <p className="m-0 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
-                  Built for Retail
-                </p>
-                <p className="m-0 mt-1 text-sm font-bold text-[#202A35]">
-                  Premium Display Racks
-                </p>
-              </div>
-
-              {/* Orange detail */}
-              <span className="absolute right-0 top-0 h-1.5 w-24 rounded-bl-full bg-[#F97316]" />
-
-            </div>
-          </div>
-
-          {/* RIGHT QUOTE FORM */}
-          <div className="order-3 min-w-0 lg:pl-1">
-
-              
-
-              <div className="p-4 sm:p-5">
-                <QuoteForm data={data} onSubmit={onSubmit} />
-         
-
-            </div>
-
           
+          </div>
+
+
+          {/* RIGHT FORM */}
+          <div
+            id="noida-quote-form"
+            className="relative mx-auto w-full max-w-[510px] lg:max-w-none"
+          >
+            {/* Orange corner */}
+            <div className="absolute -right-2 -top-2 h-24 w-24 rounded-tr-[28px] border-r-[6px] border-t-[6px] border-[#F97316]" />
+
+             {/* Your existing form */}
+              <ContactInquiryForm
+                idPrefix="noida-hero"
+                place="Noida"
+                variant="inline"
+                onSubmit={onSubmit}
+              />
           </div>
 
         </div>
       </div>
 
       {/* Bottom accent */}
-      <div className="h-[4px] w-full bg-gradient-to-r from-[#F97316] via-gray-300 to-[#F97316]" />
+      <div className="h-[5px] bg-gradient-to-r from-[#F97316] via-[#FFB15C] to-[#F97316]" />
     </section>
   );
 }
@@ -658,10 +548,13 @@ export function DisplayRackBenefits() {
 ------------------------------------------------------------------- */
 export function DisplayRackLayouts() {
   const layouts = [
-    ["Single-Sided Display Rack", "Suitable for placing racks along store walls and creating organized product sections.", "/product/Perforated Pegboard Wall Panel.webp"],
+    ["Single-Sided Display Rack", "Suitable for placing racks along store walls and creating organized product sections.", "/product/Single Sided Wall Gondola Rack.webp"],
     ["Double-Sided Display Rack", "A practical option for supermarkets and retail outlets that need product display on both sides.", "/product/Bright White Gondola Shelf Studio Shot.webp"],
-    ["Wall-Mounted Display Rack", "Make use of vertical wall space while keeping the main floor area open.", "/product/Perforated Pegboard Wall Panel.webp"],
-    ["Gondola Display Rack", "Create product aisles and clearly arranged shopping sections in retail stores.", "/product/Bright White Gondola Shelf Studio Shot.webp"],
+    ["Wall-Mounted Display Rack", "Make use of vertical wall space while keeping the main floor area open.", "/product/Slatwall Display Panel.webp"],
+    ["Gondola Display Rack", "Create product aisles and clearly arranged shopping sections in retail stores.", "/product/Modern Green-Trimmed Supermarket Display - Copy.webp"],
+    ["Fruit & Vegetable Display Rack", "Present fresh produce in an accessible, easy-to-browse arrangement.", "/product/Fruit & Vegetable Display Rack.webp"],
+    ["Garment Display Rack", "Arrange apparel for clear browsing in clothing stores and boutiques.", "/product/Four Way Garment Display Rack.webp"],
+    ["Pharmacy Display Rack", "Organize health and personal-care products for clear aisle browsing.", "/product/Pharmacy Gondola Display Rack.webp"],
   ];
 
   return (
@@ -756,11 +649,11 @@ export function DisplayRackEnquiryCta({ data = siteData }) {
     <section className="bg-[#202A35]">
       <div className={`${wrap} flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center sm:py-14`}>
         <div className="max-w-3xl">
-          <p className="mb-2 text-sm font-bold uppercase tracking-wider text-orange-300">Arya Insulation Pvt. Ltd.</p>
-          <h2 className="m-0 font-['Outfit',sans-serif] text-3xl font-bold leading-tight text-white sm:text-4xl">
+          <p className="mb-2 text-sm font-bold uppercase tracking-wider !text-white">Arya Insulation Pvt. Ltd.</p>
+          <h2 className="m-0 font-['Outfit',sans-serif] text-3xl font-bold leading-tight !text-white sm:text-4xl">
             Looking for a Display Rack in Noida?
           </h2>
-          <p className="mb-0 mt-3 max-w-2xl text-[15px] leading-7 text-gray-300">
+          <p className="mb-0 mt-3 max-w-2xl text-[15px] leading-7 !text-gray-100">
             Explore display rack solutions for retail shops, supermarkets, grocery stores and showrooms.
             Contact our team to discuss your requirements and request a quotation.
           </p>
@@ -1079,6 +972,9 @@ const projects = [
   { type: "Supermarket", title: "Gondola Supermarket Racks", detail: "Double-sided gondola shelving for organised aisle displays", image: "/product/Bright White Gondola Shelf Studio Shot.webp" },
   { type: "Grocery", title: "Wall & Perforated-Panel Racks", detail: "Single-sided wall racks with perforated back panels", image: "/product/Perforated Pegboard Wall Panel.webp" },
   { type: "Bulk supply", title: "Heavy-Duty Display Racks", detail: "Custom rack sizes and bulk pricing for retail and dealer requirements", image: "/product/Heavy Duty Supermarket Storage Rack.webp" },
+  { type: "Produce", title: "Fruit & Vegetable Display Racks", detail: "Tiered displays that keep fresh produce visible and easy to reach", image: "/product/Fruit & Vegetable Display Rack.webp" },
+  { type: "Garment", title: "Garment & Clothing Racks", detail: "Flexible apparel displays for organized browsing", image: "/product/Four Way Garment Display Rack.webp" },
+  { type: "Pharmacy", title: "Pharmacy Display Racks", detail: "Shelving layouts for clear product grouping and visibility", image: "/product/Pharmacy Gondola Display Rack.webp" },
 ];
 
 export function Projects({ items = projects }) {
@@ -1087,11 +983,11 @@ export function Projects({ items = projects }) {
       <div className={`${wrap} ${sectionPad} flex flex-col gap-8`}>
         <SectionHead kicker="Noida projects" title="Display Rack Projects & Solutions in Noida" />
         <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-[18px]">
-          {items.map((p) => (
+          {items.slice(0,3).map((p) => (
             <article key={p.title} className={card}>
               <div className="relative flex aspect-[16/10] items-center justify-center bg-gray-100 text-sm text-gray-500">
                 {p.image ? (
-                  <img src={p.image} alt={p.title} className="block h-full w-full object-cover" />
+                  <img src={p.image} alt={p.title} loading="lazy" className="block h-full w-full object-cover" />
                 ) : (
                   p.photoLabel
                 )}
@@ -1437,55 +1333,50 @@ export function WhatsAppButton({ data = siteData }) {
    (Footer, calculator, Why Choose Us and stats strip are left out.)
 ------------------------------------------------------------------- */
 export default function NoidaPage({ data = siteData, onQuoteSubmit }) {
-  const handleQuoteSubmit = async (formData) => {
-    if (onQuoteSubmit) {
-      await onQuoteSubmit(formData);
-      return;
-    }
-    try {
-      await sendInquiry({
-        name: formData.name,
-        phone: formData.phone,
-        email: "",
-        place: formData.area,
-        product: formData.rackType,
-        message: `Noida display rack enquiry. Quantity: ${formData.quantity || "Not specified"}. Area: ${formData.area || "Not specified"}.`,
-      });
-      openInquiryWhatsApp({
-        name: formData.name,
-        email: "",
-        phone: formData.phone,
-        product: formData.rackType,
-        message: `Quantity: ${formData.quantity || "Not specified"}. Area: ${formData.area || "Not specified"}.`,
-      });
-    } catch (error) {
-      console.error("Noida display rack enquiry submission failed:", error);
-      window.location.href = data.whatsappHref;
-    }
-  };
-
   return (
     <div className="noida-page w-full overflow-x-clip bg-white font-['Inter',system-ui,sans-serif] text-base leading-relaxed text-gray-900 [&_img]:max-w-full [&_svg]:max-w-full [&_iframe]:max-w-full [&_table]:whitespace-normal [&_a]:[-webkit-tap-highlight-color:transparent] [&_button]:[-webkit-tap-highlight-color:transparent] [&_section]:scroll-mt-4 [&_.overflow-x-auto]:max-w-full">
-<Hero data={data} onSubmit={handleQuoteSubmit} />
-      <Products />
-      <DisplayRackLayouts />
+
+      {/* 1. Hero */}
+      <Hero data={data} onSubmit={onQuoteSubmit} />
+
+      {/* 2. Trust Strip */}
       <NoidaTrustStrip />
+
+      {/* 3. Products */}
+      <Products />
+
+      {/* 4. Manufacturer Introduction */}
       <DisplayRackManufacturerIntro />
-      <Projects />
+
+      {/* 5. Why Choose the Right Display Rack */}
       <DisplayRackBenefits />
-      <Price />
+
+      {/* 6. Materials */}
       <MaterialsTable />
+
+      {/* 7. Price */}
+      <Price />
+
+      {/* 8. Quality Checks */}
       <QualityChecks data={data} />
-      {/* <SizesTable /> */}
-      <DeliveryAreas />
+
+      {/* 9. Display Rack Layouts */}
+      <DisplayRackLayouts />
+
+      {/* 10. Buying Guide */}
       <DisplayRackBuyingGuide />
+
+      {/* 11. Projects */}
+      <Projects />
+
+  
+
+      {/* 13. Enquiry CTA */}
       <DisplayRackEnquiryCta data={data} />
+
+      {/* 14. FAQs */}
       <Faqs data={data} />
-      <Form />
-      {/* <FinalCta data={data} /> */}
-      <FindUs data={data} />
-      {/* <SiteFooter data={data} />
-      <WhatsAppButton data={data} /> */}
+
     </div>
   );
 }

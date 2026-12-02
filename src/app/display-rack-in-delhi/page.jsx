@@ -1,10 +1,9 @@
 "use client";
 
 import Categories from "@/components/Categories";
-import Form from "@/components/Form";
+import ContactInquiryForm from "@/components/ContactInquiryForm";
 import Price from "@/components/Price";
 import Products from "@/components/Products";
-import { openInquiryWhatsApp, sendInquiry } from "@/lib/inquiries";
 import { ArrowUpRight, Building2, Mail, MapPin, Phone } from "lucide-react";
 
 /* ------------------------------------------------------------------
@@ -63,7 +62,7 @@ const nearbyCities = [
 const focus =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]";
 const wrap = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
-const sectionPad = "py-14 sm:py-16 lg:py-20";
+const sectionPad = "py-8 sm:py-10 lg:py-12";
 const head = "font-['Outfit',sans-serif] text-[#202A35]";
 const h2 = `${head} m-0 text-[clamp(28px,3vw,40px)] font-bold leading-[1.15] tracking-tight`;
 const h3 = `${head} m-0 text-lg font-semibold`;
@@ -476,7 +475,12 @@ export function Hero({ data = siteData, onSubmit }) {
               
 
               <div className="p-4 sm:p-5">
-                <QuoteForm data={data} onSubmit={onSubmit} />
+                <ContactInquiryForm
+                  idPrefix="delhi-hero"
+                  place="Delhi"
+                  variant="inline"
+                  onSubmit={onSubmit}
+                />
          
 
             </div>
@@ -656,10 +660,10 @@ export function DisplayRackBenefits() {
 ------------------------------------------------------------------- */
 export function DisplayRackLayouts() {
   const layouts = [
-    ["Single-Sided Display Rack", "Suitable for placing racks along store walls and creating organized product sections.", "/product/Perforated Pegboard Wall Panel.webp"],
+    ["Single-Sided Display Rack", "Suitable for placing racks along store walls and creating organized product sections.", "/product/Single Sided Wall Gondola Rack.webp"],
     ["Double-Sided Display Rack", "A practical option for supermarkets and retail outlets that need product display on both sides.", "/product/Bright White Gondola Shelf Studio Shot.webp"],
-    ["Wall-Mounted Display Rack", "Make use of vertical wall space while keeping the main floor area open.", "/product/Perforated Pegboard Wall Panel.webp"],
-    ["Gondola Display Rack", "Create product aisles and clearly arranged shopping sections in retail stores.", "/product/Bright White Gondola Shelf Studio Shot.webp"],
+    ["Wall-Mounted Display Rack", "Make use of vertical wall space while keeping the main floor area open.", "/product/Slatwall Display Panel.webp"],
+    ["Gondola Display Rack", "Create product aisles and clearly arranged shopping sections in retail stores.", "/product/Modern Green-Trimmed Supermarket Display - Copy.webp"],
   ];
 
   return (
@@ -1059,7 +1063,7 @@ export function Projects({ items = projects }) {
             <article key={p.title} className={card}>
               <div className="relative flex aspect-[16/10] items-center justify-center bg-gray-100 text-sm text-gray-500">
                 {p.image ? (
-                  <img src={p.image} alt={p.title} className="block h-full w-full object-cover" />
+                  <img src={p.image} alt={p.title} loading="lazy" className="block h-full w-full object-cover" />
                 ) : (
                   p.photoLabel
                 )}
@@ -1165,74 +1169,6 @@ export function Faqs({ data = siteData }) {
   );
 }
 
-/* ------------------------------------------------------------------
-   13. FINAL CTA (contact card + nearby cities)
-------------------------------------------------------------------- */
-export function FinalCta({ data = siteData, cities = nearbyCities }) {
-  const details = [
-    ["Address", data.address],
-    ["Phone", data.phone],
-    ["Email", data.email],
-    ["Hours", data.hours],
-  ];
-  return (
-    <section className="bg-white">
-      <div className={`${wrap} ${sectionPad} flex flex-col gap-12`}>
-        <div className="flex flex-wrap items-start gap-10">
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-5">
-            <h2 className={`${h2} text-[clamp(28px,3.2vw,42px)]`}>
-              Buying Display Racks in Delhi? Get a Fixed Quote
-            </h2>
-            <p className={lead}>
-              Send us the size, material and quantity, or book a free site visit. You'll get a
-              written quote with steel thickness and load rating within {data.quoteTime}.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Cta href="#delhi-quote" size="lg">Get My Quote</Cta>
-              <Cta href={data.phoneHref} variant="outline" size="lg">Call {data.phone}</Cta>
-            </div>
-          </div>
-          <div className={`${card} min-w-0 flex-[1_1_360px] shadow-[0_16px_36px_rgba(11,34,83,0.1)]`}>
-            <div className="bg-[#202A35] px-[26px] py-4">
-              <h3 className="m-0 font-['Outfit',sans-serif] text-[19px] font-semibold text-white">
-                {data.company}
-              </h3>
-            </div>
-            <ShelfLip />
-            <div className="flex flex-col gap-3.5 p-[26px]">
-              <dl className="m-0 flex flex-col gap-2.5 text-[15px]">
-                {details.map(([k, v]) => (
-                  <div key={k} className="flex gap-3">
-                    <dt className="w-[104px] shrink-0 font-semibold text-gray-500">{k}</dt>
-                    <dd className="m-0">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div className="flex h-[130px] items-center justify-center overflow-hidden rounded-lg border border-dashed border-gray-300 bg-gray-100 text-sm text-gray-500">
-                {data.mapEmbedUrl ? (
-                  <iframe src={data.mapEmbedUrl} title="Map" loading="lazy" className="h-full w-full border-0" />
-                ) : (
-                  "Google Map embed"
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-4">
-          <h2 className={`${h3} text-[22px]`}>Display Racks in Nearby Cities</h2>
-          <div className="flex flex-wrap gap-3">
-            {cities.map((c) => (
-              <Cta key={c.name} href={c.href} variant="outline">
-                {c.name}
-              </Cta>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 
 
@@ -1241,36 +1177,9 @@ export function FinalCta({ data = siteData, cities = nearbyCities }) {
    (Footer, calculator, Why Choose Us and stats strip are left out.)
 ------------------------------------------------------------------- */
 export default function DelhiPage({ data = siteData, onQuoteSubmit }) {
-  const handleQuoteSubmit = async (formData) => {
-    if (onQuoteSubmit) {
-      await onQuoteSubmit(formData);
-      return;
-    }
-    try {
-      await sendInquiry({
-        name: formData.name,
-        phone: formData.phone,
-        email: "",
-        place: formData.area,
-        product: formData.rackType,
-        message: `Delhi display rack enquiry. Quantity: ${formData.quantity || "Not specified"}. Area: ${formData.area || "Not specified"}.`,
-      });
-      openInquiryWhatsApp({
-        name: formData.name,
-        email: "",
-        phone: formData.phone,
-        product: formData.rackType,
-        message: `Quantity: ${formData.quantity || "Not specified"}. Area: ${formData.area || "Not specified"}.`,
-      });
-    } catch (error) {
-      console.error("Delhi display rack enquiry submission failed:", error);
-      window.location.href = data.whatsappHref;
-    }
-  };
-
   return (
     <div className="delhi-page w-full overflow-x-clip bg-white font-['Inter',system-ui,sans-serif] text-base leading-relaxed text-gray-900 [&_img]:max-w-full [&_svg]:max-w-full [&_iframe]:max-w-full [&_table]:whitespace-normal [&_a]:[-webkit-tap-highlight-color:transparent] [&_button]:[-webkit-tap-highlight-color:transparent] [&_section]:scroll-mt-4 [&_.overflow-x-auto]:max-w-full">
-<Hero data={data} onSubmit={handleQuoteSubmit} />
+<Hero data={data} onSubmit={onQuoteSubmit} />
       <DelhiTrustStrip />
       <Products />
       <DisplayRackManufacturerIntro />
@@ -1283,10 +1192,15 @@ export default function DelhiPage({ data = siteData, onQuoteSubmit }) {
       <DisplayRackBuyingGuide />
    
       <Projects />
-      <Form />
+      <ContactInquiryForm
+        id="get-a-quote"
+        idPrefix="delhi-page"
+        place="Delhi"
+        onSubmit={onQuoteSubmit}
+      />
       <Faqs data={data} />
       <DisplayRackEnquiryCta data={data} />
-      {/* <FinalCta data={data} />  */}
+       {/* <FinalCta data={data} />   */}
   
   
    

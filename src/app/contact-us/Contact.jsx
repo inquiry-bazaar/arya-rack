@@ -9,19 +9,16 @@ import {
   MapPin,
   MessageCircle,
   ArrowUpRight,
-  Send,
   Clock,
   Headphones,
-  CheckCircle2,
   Globe,
-  ArrowRight,
   Building2,
   ShieldCheck,
   Factory,
   PackageCheck,
 } from "lucide-react"; 
 import Popup from "@/components/Popup";
-import { openInquiryWhatsApp, sendInquiry } from "@/lib/inquiries";
+import ContactInquiryForm from "@/components/ContactInquiryForm";
 
 const C = {
   navy: "#0A2457",
@@ -31,17 +28,6 @@ const C = {
   orangeLight: "#FF8A1F",
   orangeDark: "#E4560A",
 };
-
-const products = [
-  "Supermarket Display Racks",
-  "Grocery Display Racks",
-  "Fruit & Vegetable Racks",
-  "Departmental Store Racks",
-  "Heavy Duty Racks",
-  "Garment Display Racks",
-  "Pharmacy Display Racks",
-  "Other Products",
-];
 
 const GOOGLE_BUSINESS_URL = "https://maps.app.goo.gl/tZeM2MWPVeogfQP29";
 
@@ -97,61 +83,6 @@ const fadeUp = {
 
 export default function Contact() {
   const [inquiryOpen, setInquiryOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState("");
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    product: "",
-    message: "",
-  });
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setStatus("Sending...");
-
-    try {
-      await sendInquiry({
-        name: formData.name,
-        phone: formData.phone,
-        email: formData.email,
-        place: "N/A",
-        product: formData.product,
-        message: formData.message,
-      });
-      setStatus("✅ Enquiry sent successfully!");
-      openInquiryWhatsApp({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        product: formData.product,
-        message: formData.message,
-      });
-      setFormData({
-        name: "",
-        phone: "",
-        email: "",
-        product: "",
-        message: "",
-      });
-    } catch (error) {
-      console.error("Contact enquiry submission failed:", error);
-      setStatus("❌ Failed to send. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <main className="overflow-hidden bg-white">
@@ -244,120 +175,11 @@ export default function Contact() {
             <div className="absolute -right-2 -top-2 h-full w-full rounded-[24px] bg-[#F26A12] sm:-right-4 sm:-top-4 sm:rounded-[28px]" />
 
             <div className="relative rounded-[22px] bg-white p-5 text-[#0A2457] shadow-2xl sm:rounded-[26px] sm:p-9">
-
-              <div className="mb-8 flex items-start justify-between gap-4">
-                <div>
-                  <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#F26A12]">
-                    Start A Conversation
-                  </span>
-                  <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
-                    Get In Touch.
-                  </h2>
-                 
-                </div>
-
-                <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0A2457] text-white sm:flex">
-                  <Send size={25} />
-                </div>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-5">
-
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                   
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="Enter your name"
-                      className="w-full rounded-xl border border-slate-200 bg-[#F7F9FC] px-4 py-3.5 text-sm outline-none transition focus:border-[#F26A12] focus:bg-white focus:ring-4 focus:ring-orange-100"
-                    />
-                  </div>
-
-                  <div>
-               
-                    <input
-                      type="tel"
-                      name="phone"
-                      required
-                      minLength={10}
-                      maxLength={10}
-                      pattern="[0-9]{10}"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="Enter mobile number"
-                      className="w-full rounded-xl border border-slate-200 bg-[#F7F9FC] px-4 py-3.5 text-sm outline-none transition focus:border-[#F26A12] focus:bg-white focus:ring-4 focus:ring-orange-100"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                 
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Enter your email"
-                    className="w-full rounded-xl border border-slate-200 bg-[#F7F9FC] px-4 py-3.5 text-sm outline-none transition focus:border-[#F26A12] focus:bg-white focus:ring-4 focus:ring-orange-100"
-                  />
-                </div>
-
-                <div>
-                  <label className="mb-2 block text-sm font-bold">
-                    Interested Product *
-                  </label>
-                  <select
-                    name="product"
-                    required
-                    value={formData.product}
-                    onChange={handleChange}
-                    className="w-full rounded-xl border border-slate-200 bg-[#F7F9FC] px-4 py-3.5 text-sm outline-none transition focus:border-[#F26A12] focus:bg-white focus:ring-4 focus:ring-orange-100"
-                  >
-                    <option value="">Choose a product</option>
-                    {products.map((product) => (
-                      <option key={product} value={product}>
-                        {product}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-           
-                  <textarea
-                    name="message"
-                    rows={3}
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell us about your requirements..."
-                    className="w-full resize-none rounded-xl border border-slate-200 bg-[#F7F9FC] px-4 py-3.5 text-sm outline-none transition focus:border-[#F26A12] focus:bg-white focus:ring-4 focus:ring-orange-100"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#F26A12] px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-1 hover:bg-[#E4560A]"
-                >
-                  {loading ? "Sending..." : "Submit Inquiry"}
-                  <ArrowRight size={19} className="transition group-hover:translate-x-1" />
-                </button>
-
-                {status && (
-                  <p role="status" className="text-center text-sm font-semibold text-slate-600">
-                    {status}
-                  </p>
-                )}
-
-                <p className="text-center text-xs text-slate-400">
-                  Your details are only used to respond to your inquiry.
-                </p>
-              </form>
+              <ContactInquiryForm
+                idPrefix="contact-us"
+                place="N/A"
+                variant="contact-page"
+              />
             </div>
           </motion.div>
         </div>

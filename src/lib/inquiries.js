@@ -16,7 +16,7 @@ export async function sendInquiry(inquiry) {
         platform: window.location.href,
         platformEmail: "aryaindustry36@gmail.com",
         supplierToken: "6a29506d0dd27bd1398dd5f8",
-        place: "N/A",
+        place: inquiry.place || "N/A",
       }),
     });
 

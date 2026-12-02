@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Mail, Phone, User, X } from "lucide-react";
-import { openInquiryWhatsApp, sendInquiry } from "@/lib/inquiries";
+import { CheckCircle2, X } from "lucide-react";
+import ContactInquiryForm from "@/components/ContactInquiryForm";
 const EASE = [0.22, 1, 0.36, 1];
 
-export default function Popup({ open, onClose, lockBodyScroll = true }) {
+export default function Popup({
+  open,
+  onClose,
+  place = "N/A",
+  lockBodyScroll = true,
+}) {
   const reduce = useReducedMotion();
-  const [form, setForm] = useState({ name: "", phone: "", email: "", requirement: "" });
-  const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState("");
 
   useEffect(() => {
     if (!open) return;
@@ -25,42 +27,6 @@ export default function Popup({ open, onClose, lockBodyScroll = true }) {
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [open, onClose, lockBodyScroll]);
-
-  const update = (event) => {
-    setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
-  };
-
-  const submit = async (event) => {
-    event.preventDefault();
-    setLoading(true);
-    setStatus("Sending...");
-
-    try {
-      await sendInquiry({
-        name: form.name,
-        phone: form.phone,
-        email: form.email,
-        place: "N/A",
-        product: "N/A",
-        message: form.requirement,
-      });
-      setStatus("✅ Enquiry sent successfully!");
-      openInquiryWhatsApp({
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        product: "N/A",
-        message: form.requirement,
-      });
-      setForm({ name: "", phone: "", email: "", requirement: "" });
-      setTimeout(onClose, 3000);
-    } catch (error) {
-      console.error("Quote request submission failed:", error);
-      setStatus("❌ Failed to send. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <AnimatePresence>
@@ -97,46 +63,12 @@ export default function Popup({ open, onClose, lockBodyScroll = true }) {
               </div>
             </div>
 
-            <form onSubmit={submit} className="space-y-4 px-6 py-6 sm:px-8 sm:py-7">
-              <div>
-                <label htmlFor="quote-name" className="mb-1.5 block text-xs font-bold text-[#243451]">Full Name <span className="text-[#F26A12]">*</span></label>
-                <div className="relative">
-                  <User size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8290A8]" />
-                  <input id="quote-name" name="name" value={form.name} onChange={update} required placeholder="Enter your name" className="h-12 w-full rounded-xl border border-[#E1E7F0] bg-[#F8FAFD] pl-10 pr-4 text-sm text-[#172746] outline-none transition focus:border-[#0B57E3] focus:bg-white focus:ring-4 focus:ring-[#0B57E3]/10" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="quote-phone" className="mb-1.5 block text-xs font-bold text-[#243451]">Phone Number <span className="text-[#F26A12]">*</span></label>
-                  <div className="relative">
-                    <Phone size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8290A8]" />
-                    <input id="quote-phone" name="phone" type="tel" value={form.phone} onChange={update} required pattern="[0-9+() -]{7,}" placeholder="Enter phone number" className="h-12 w-full rounded-xl border border-[#E1E7F0] bg-[#F8FAFD] pl-10 pr-3 text-sm text-[#172746] outline-none transition focus:border-[#0B57E3] focus:bg-white focus:ring-4 focus:ring-[#0B57E3]/10" />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="quote-email" className="mb-1.5 block text-xs font-bold text-[#243451]">Email Address</label>
-                  <div className="relative">
-                    <Mail size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8290A8]" />
-                    <input id="quote-email" name="email" type="email" value={form.email} onChange={update} placeholder="Your email" className="h-12 w-full rounded-xl border border-[#E1E7F0] bg-[#F8FAFD] pl-10 pr-3 text-sm text-[#172746] outline-none transition focus:border-[#0B57E3] focus:bg-white focus:ring-4 focus:ring-[#0B57E3]/10" />
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="quote-requirement" className="mb-1.5 block text-xs font-bold text-[#243451]">Your Requirement</label>
-                <textarea id="quote-requirement" name="requirement" rows={3} value={form.requirement} onChange={update} placeholder="Tell us about the racks or display system you need..." className="w-full resize-none rounded-xl border border-[#E1E7F0] bg-[#F8FAFD] px-4 py-3 text-sm text-[#172746] outline-none transition focus:border-[#0B57E3] focus:bg-white focus:ring-4 focus:ring-[#0B57E3]/10" />
-              </div>
-
-              <button type="submit" disabled={loading} className="group flex h-[50px] w-full items-center justify-center gap-3 rounded-xl text-sm font-extrabold text-white shadow-[0_10px_22px_rgba(242,106,18,0.25)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_28px_rgba(242,106,18,0.32)] disabled:cursor-wait disabled:opacity-60" style={{ background: "linear-gradient(90deg,#F26A12,#FF8A1F)" }}>
-                {loading ? "Sending..." : "Submit Quote Request"} <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-              </button>
-              {status && (
-                <p role="status" className="text-center text-sm font-semibold text-slate-600">
-                  {status}
-                </p>
-              )}
-            </form>
+            <ContactInquiryForm
+              idPrefix="quote-popup"
+              place={place}
+              variant="popup"
+              onSubmitted={() => window.setTimeout(onClose, 3000)}
+            />
           </motion.section>
         </motion.div>
       )}

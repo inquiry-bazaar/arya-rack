@@ -97,6 +97,13 @@ export default function Header() {
   const navRef = useRef(null);
 
   const pathname = usePathname();
+  const quotePlace = pathname.includes("/display-rack-in-delhi")
+    ? "Delhi"
+    : pathname.includes("/display-rack-in-noida")
+      ? "Noida"
+      : pathname.includes("/display-rack-in-gurgaon")
+        ? "Gurugram"
+        : "N/A";
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
 
@@ -131,7 +138,7 @@ export default function Header() {
       if (!(event.target instanceof Element)) return;
 
       const quoteLink = event.target.closest(
-        'a[href="#delhi-quote"], a[href="#noida-quote"], a[href="#gurgaon-quote"]'
+        'a[href="#delhi-quote"], a[href="#delhi-quote-form"], a[href="#noida-quote"], a[href="#noida-quote-form"], a[href="#gurgaon-quote"], a[href="#gurgaon-quote-form"]'
       );
       if (!quoteLink) return;
 
@@ -557,6 +564,7 @@ if (pathname.startsWith("/admin")) return null;
         <Popup
           open={quoteOpen}
           onClose={() => setQuoteOpen(false)}
+          place={quotePlace}
           lockBodyScroll={false}
         />
     </>
