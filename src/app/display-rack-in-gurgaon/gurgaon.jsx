@@ -114,7 +114,7 @@ function Cta({
 }) {
   const look =
     variant === "primary"
-      ? "border-[#C46A24] bg-[#C46A24] text-white hover:border-[#123047] hover:bg-[#123047]"
+      ? "border-[#C46A24] bg-[#C46A24] text-white hover:border-[#123047] hover:bg-[#123047] hover:!text-white"
       : "border-[#123047] bg-white text-[#123047] hover:bg-[#123047] hover:!text-white";
 
   const sz =

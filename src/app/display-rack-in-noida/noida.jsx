@@ -90,8 +90,8 @@ const ShelfLip = ({ className = "", orange = false }) => (
 function Cta({ as: Tag = "a", variant = "primary", size = "md", className = "", children, ...props }) {
   const look =
     variant === "primary"
-      ? "border-[#F97316] bg-[#F97316] text-white hover:border-[#202A35] hover:bg-[#202A35] hover:text-white"
-      : "border-[#202A35] bg-white text-[#202A35] hover:bg-[#202A35] hover:text-white";
+      ? "border-[#F97316] bg-[#F97316] text-white hover:border-[#202A35] hover:bg-[#202A35] hover:!text-white"
+      : "border-[#202A35] bg-white text-[#202A35] hover:bg-[#202A35] hover:!text-white";
   const sz = size === "lg" ? "min-h-[54px] px-8 text-base" : "min-h-11 px-6 text-[15px]";
   return (
     <Tag
