@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Categories from "@/components/Categories";
 import ContactInquiryForm from "@/components/ContactInquiryForm";
 import Price from "@/components/Price";
@@ -548,13 +549,10 @@ export function DisplayRackBenefits() {
 ------------------------------------------------------------------- */
 export function DisplayRackLayouts() {
   const layouts = [
-    ["Single-Sided Display Rack", "Suitable for placing racks along store walls and creating organized product sections.", "/product/Single Sided Wall Gondola Rack.webp"],
-    ["Double-Sided Display Rack", "A practical option for supermarkets and retail outlets that need product display on both sides.", "/product/Bright White Gondola Shelf Studio Shot.webp"],
-    ["Wall-Mounted Display Rack", "Make use of vertical wall space while keeping the main floor area open.", "/product/Slatwall Display Panel.webp"],
-    ["Gondola Display Rack", "Create product aisles and clearly arranged shopping sections in retail stores.", "/product/Modern Green-Trimmed Supermarket Display - Copy.webp"],
-    ["Fruit & Vegetable Display Rack", "Present fresh produce in an accessible, easy-to-browse arrangement.", "/product/Fruit & Vegetable Display Rack.webp"],
-    ["Garment Display Rack", "Arrange apparel for clear browsing in clothing stores and boutiques.", "/product/Four Way Garment Display Rack.webp"],
-    ["Pharmacy Display Rack", "Organize health and personal-care products for clear aisle browsing.", "/product/Pharmacy Gondola Display Rack.webp"],
+    ["Single-Sided Display Rack", "Suitable for placing racks along store walls and creating organized product sections.", "/product/Single Sided Wall Gondola Rack.webp", "single-sided-wall-gondola-rack"],
+    ["Double-Sided Display Rack", "A practical option for supermarkets and retail outlets that need product display on both sides.", "/product/Bright White Gondola Shelf Studio Shot.webp", "double-sided-gondola-supermarket-rack"],
+    ["Wall-Mounted Display Rack", "Make use of vertical wall space while keeping the main floor area open.", "/product/Slatwall Display Panel.webp", "slatwall-display-panel"],
+    ["Gondola Display Rack", "Create product aisles and clearly arranged shopping sections in retail stores.", "/product/Modern Green-Trimmed Supermarket Display - Copy.webp", "corner-gondola-display-rack"],
   ];
 
   return (
@@ -566,8 +564,8 @@ export function DisplayRackLayouts() {
           intro="Every shop has different space and product requirements. Choose a display rack layout that supports product visibility, customer movement and efficient use of the available area."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {layouts.map(([title, description, image]) => (
-            <article key={title} className={card}>
+          {layouts.map(([title, description, image, slug]) => (
+            <Link key={title} href={`/${slug}`} className={`${card} block text-inherit no-underline`}>
               <div className="flex aspect-[4/3] items-center justify-center bg-gray-50 p-4">
                 <img src={image} alt={title} loading="lazy" className="h-full w-full object-contain" />
               </div>
@@ -575,7 +573,7 @@ export function DisplayRackLayouts() {
                 <h3 className={h3}>{title}</h3>
                 <p className="mb-0 mt-2 text-sm leading-6 text-gray-500">{description}</p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>
@@ -676,7 +674,6 @@ const materials = [
   ["Steel frame, toughened glass shelves", "Light, see-through", "Medium", "Cosmetics, gifts, electronics", "₹₹"],
   ["Stainless steel (SS 304)", "Bright metal, rust-proof", "High", "Bakeries, sweet shops, food areas", "₹₹₹"],
   ["Wire mesh or chrome wire", "Open, airy", "Medium", "Fruit, vegetables, loose items", "₹"],
-  ["Acrylic", "Glossy, clear", "Low to medium", "Counter-top stands, jewellery, small items", "₹₹"],
 ];
 
 export function MaterialsTable({ rows = materials }) {
@@ -969,12 +966,12 @@ export function DeliveryAreas({ items = areas }) {
    10. PROJECTS
 ------------------------------------------------------------------- */
 const projects = [
-  { type: "Supermarket", title: "Gondola Supermarket Racks", detail: "Double-sided gondola shelving for organised aisle displays", image: "/product/Bright White Gondola Shelf Studio Shot.webp" },
-  { type: "Grocery", title: "Wall & Perforated-Panel Racks", detail: "Single-sided wall racks with perforated back panels", image: "/product/Perforated Pegboard Wall Panel.webp" },
-  { type: "Bulk supply", title: "Heavy-Duty Display Racks", detail: "Custom rack sizes and bulk pricing for retail and dealer requirements", image: "/product/Heavy Duty Supermarket Storage Rack.webp" },
-  { type: "Produce", title: "Fruit & Vegetable Display Racks", detail: "Tiered displays that keep fresh produce visible and easy to reach", image: "/product/Fruit & Vegetable Display Rack.webp" },
-  { type: "Garment", title: "Garment & Clothing Racks", detail: "Flexible apparel displays for organized browsing", image: "/product/Four Way Garment Display Rack.webp" },
-  { type: "Pharmacy", title: "Pharmacy Display Racks", detail: "Shelving layouts for clear product grouping and visibility", image: "/product/Pharmacy Gondola Display Rack.webp" },
+  { type: "Supermarket", title: "Gondola Supermarket Racks", detail: "Double-sided gondola shelving for organised aisle displays", image: "/product/Bright White Gondola Shelf Studio Shot.webp", slug: "double-sided-gondola-supermarket-rack" },
+  { type: "Grocery", title: "Wall & Perforated-Panel Racks", detail: "Single-sided wall racks with perforated back panels", image: "/product/Perforated Pegboard Wall Panel.webp", slug: "perforated-back-panel-grocery-rack" },
+  { type: "Bulk supply", title: "Heavy-Duty Display Racks", detail: "Custom rack sizes and bulk pricing for retail and dealer requirements", image: "/product/Heavy Duty Supermarket Storage Rack.webp", slug: "heavy-duty-supermarket-storage-rack" },
+  { type: "Produce", title: "Fruit & Vegetable Display Racks", detail: "Tiered displays that keep fresh produce visible and easy to reach", image: "/product/Fruit & Vegetable Display Rack.webp", slug: "fruit-and-vegetable-display-rack" },
+  { type: "Garment", title: "Garment & Clothing Racks", detail: "Flexible apparel displays for organized browsing", image: "/product/Four Way Garment Display Rack.webp", slug: "four-way-garment-display-rack" },
+  { type: "Pharmacy", title: "Pharmacy Display Racks", detail: "Shelving layouts for clear product grouping and visibility", image: "/product/Pharmacy Gondola Display Rack.webp", slug: "pharmacy-gondola-display-rack" },
 ];
 
 export function Projects({ items = projects }) {
@@ -984,7 +981,7 @@ export function Projects({ items = projects }) {
         <SectionHead kicker="Noida projects" title="Display Rack Projects & Solutions in Noida" />
         <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-[18px]">
           {items.slice(0,3).map((p) => (
-            <article key={p.title} className={card}>
+            <Link key={p.title} href={p.slug ? `/${p.slug}` : "/products"} className={`${card} block text-inherit no-underline`}>
               <div className="relative flex aspect-[16/10] items-center justify-center bg-gray-100 text-sm text-gray-500">
                 {p.image ? (
                   <img src={p.image} alt={p.title} loading="lazy" className="block h-full w-full object-cover" />
@@ -999,7 +996,7 @@ export function Projects({ items = projects }) {
                 <h3 className={`${h3} text-[17px]`}>{p.title}</h3>
                 <span className="text-[14.5px] text-gray-500">{p.detail}</span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

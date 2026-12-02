@@ -29,7 +29,7 @@ const bproducts = [
     slug: "double-sided-gondola-supermarket-rack",
     name: "Double Sided Gondola Supermarket Rack",
     size: "Custom Size",
-    price: "₹ 2,500/ft",
+    price: "₹ 2,500/piece",
     type: "gondola",
     image: "/product/Bright White Gondola Shelf Studio Shot.webp",
   },
@@ -37,7 +37,7 @@ const bproducts = [
     slug: "single-sided-wall-gondola-rack",
     name: "Single Sided Wall Gondola Rack",
     size: "Custom Size",
-    price: "₹ 2,000/ft",
+    price: "₹ 2,000/piece",
     type: "wall",
     image: "/product/Single Sided Wall Gondola Rack.webp",
   },
@@ -53,7 +53,7 @@ const bproducts = [
     slug: "corner-gondola-display-rack",
     name: "Corner Gondola Display Rack",
     size: "Custom Size",
-    price: "₹ 2,166/ft",
+    price: "₹ 2,166/piece",
     type: "gondola",
     image: "/product/Modern Green-Trimmed Supermarket Display - Copy.webp",
   },
@@ -61,7 +61,7 @@ const bproducts = [
     slug: "perforated-back-panel-grocery-rack",
     name: "Perforated Back Panel Grocery Rack",
     size: "Custom Size",
-    price: "₹ 2,333/ft",
+    price: "₹ 2,333/piece",
     type: "wall",
     image: "/product/Perforated Pegboard Wall Panel.webp",
   },
@@ -157,7 +157,7 @@ export default function Price() {
               >
                 Supermarket Rack Price
                 <span className="block text-[#f36b0b]">
-                  in Delhi
+                  by Sizes
                 </span>
               </motion.h1>
 
