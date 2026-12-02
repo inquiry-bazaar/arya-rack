@@ -54,8 +54,7 @@ export const siteData = {
 const nearbyCities = [
   { name: "Gurugram", href: "/display-racks-gurugram/" },
   { name: "Noida", href: "/display-racks-noida/" },
-  { name: "Faridabad", href: "/display-racks-faridabad/" },
-  { name: "Ghaziabad", href: "/display-racks-ghaziabad/" },
+
 ];
 
 /* ------------------------------------------------------------------
@@ -364,18 +363,18 @@ export function Hero({ data = siteData, onSubmit }) {
             <div className="space-y-3">
               <h1 className="m-0 font-['Outfit',sans-serif] text-[clamp(36px,4vw,58px)] font-bold leading-[1.06] tracking-tight text-[#202A35]">
                 Display Rack
-                <span className="mt-1 block">
-                  Manufacturer
-                </span>
-                <span className="mt-2 inline-block border-b-[5px] border-[#F97316] pb-1 text-[#F97316]">
+                <span className="mt-1 inline-block border-b-[5px] border-[#F97316] pb-1 text-[#F97316]">
                   in Delhi
+                </span>
+                <span className="mt-2 block text-[clamp(21px,2.1vw,29px)] font-semibold text-[#202A35]">
+                  Manufacturer &amp; Supplier
                 </span>
               </h1>
 
               <p className="max-w-[470px] text-[16px] leading-7 text-[#626B74] sm:text-[17px]">
-                Strong, well-finished display racks in steel,
-                wood-laminate, glass and wire for retail stores,
-                supermarkets and showrooms.
+                Looking for a quality display rack in Delhi? Explore durable and
+                customizable display racks in steel, wood-laminate, glass and wire
+                for retail shops, supermarkets, grocery stores and showrooms.
               </p>
             </div>
 
@@ -572,6 +571,208 @@ export function DelhiTrustStrip() {
 
 
 /* ------------------------------------------------------------------
+   5. DISPLAY RACK MANUFACTURER INTRO + BENEFITS
+------------------------------------------------------------------- */
+export function DisplayRackManufacturerIntro() {
+  const benefits = [
+    ["Durable Construction", "Practical rack solutions designed for regular retail and commercial use."],
+    ["Space-Efficient Designs", "Make better use of available floor and wall space with suitable shelving."],
+    ["Flexible Configurations", "Choose rack sizes, shelf arrangements and display styles for your products."],
+    ["Multiple Applications", "Suitable for retail shops, supermarkets, grocery stores and showrooms."],
+  ];
+
+  return (
+    <section id="delhi-display-racks" className="bg-white">
+      <div className={`${wrap} ${sectionPad} flex flex-col gap-9`}>
+        <SectionHead
+          kicker="Arya Insulation Pvt. Ltd."
+          title="Display Rack Manufacturer in Delhi"
+          intro="Arya Insulation Pvt. Ltd. offers display rack solutions in Delhi for businesses looking for functional, durable and space-efficient product display systems. From retail shops and grocery stores to supermarkets and showrooms, find display solutions suited to your products, store layout and business requirements."
+        />
+        <p className="max-w-4xl text-[15.5px] leading-7 text-gray-600">
+          A well-planned display rack helps keep products organized, improves visibility and
+          makes better use of available store space. Whether you are setting up a new outlet
+          or upgrading an existing shop, our team can help you explore suitable display rack
+          options and configurations.
+        </p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {benefits.map(([title, description]) => (
+            <article key={title} className={`${card} p-5`}>
+              <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-orange-50 text-[#F97316]">
+                <Icon size={21} stroke="currentColor">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </Icon>
+              </span>
+              <h3 className={h3}>{title}</h3>
+              <p className="mb-0 mt-2 text-sm leading-6 text-gray-500">{description}</p>
+            </article>
+          ))}
+        </div>
+        <div>
+          <Cta href="#delhi-quote" size="lg">Enquire About Display Racks</Cta>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------
+   5A. WHY UPGRADE YOUR DISPLAY RACKS
+------------------------------------------------------------------- */
+export function DisplayRackBenefits() {
+  const items = [
+    ["Better Product Visibility", "Arrange products clearly so customers can view and compare items easily."],
+    ["Efficient Space Utilization", "Use floor and wall space effectively with suitable rack layouts."],
+    ["Organized Shopping Experience", "Create clear product sections and make items easier to access."],
+    ["Professional Store Appearance", "Give your shop a cleaner, more organized and welcoming presentation."],
+  ];
+
+  return (
+    <section className="bg-[#F4F5F6]">
+      <div className={`${wrap} ${sectionPad} flex flex-col gap-8`}>
+        <SectionHead
+          kicker="Upgrade your store"
+          title="Why Choose the Right Display Rack for Your Shop?"
+          intro="Old, damaged or poorly arranged racks can make a store look cluttered and reduce product visibility. The right display rack helps create an organized retail environment while making products easier for customers to find."
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map(([title, description], index) => (
+            <article key={title} className={`${card} p-5`}>
+              <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-[#202A35] font-bold text-white">
+                {index + 1}
+              </span>
+              <h3 className={h3}>{title}</h3>
+              <p className="mb-0 mt-2 text-sm leading-6 text-gray-500">{description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------
+   5B. DISPLAY RACK LAYOUTS
+------------------------------------------------------------------- */
+export function DisplayRackLayouts() {
+  const layouts = [
+    ["Single-Sided Display Rack", "Suitable for placing racks along store walls and creating organized product sections.", "/product/Perforated Pegboard Wall Panel.webp"],
+    ["Double-Sided Display Rack", "A practical option for supermarkets and retail outlets that need product display on both sides.", "/product/Bright White Gondola Shelf Studio Shot.webp"],
+    ["Wall-Mounted Display Rack", "Make use of vertical wall space while keeping the main floor area open.", "/product/Perforated Pegboard Wall Panel.webp"],
+    ["Gondola Display Rack", "Create product aisles and clearly arranged shopping sections in retail stores.", "/product/Bright White Gondola Shelf Studio Shot.webp"],
+  ];
+
+  return (
+    <section className="bg-white">
+      <div className={`${wrap} ${sectionPad} flex flex-col gap-8`}>
+        <SectionHead
+          kicker="Store planning"
+          title="Display Rack Layouts for Different Delhi Shops"
+          intro="Every shop has different space and product requirements. Choose a display rack layout that supports product visibility, customer movement and efficient use of the available area."
+        />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {layouts.map(([title, description, image]) => (
+            <article key={title} className={card}>
+              <div className="flex aspect-[4/3] items-center justify-center bg-gray-50 p-4">
+                <img src={image} alt={title} loading="lazy" className="h-full w-full object-contain" />
+              </div>
+              <div className="p-5">
+                <h3 className={h3}>{title}</h3>
+                <p className="mb-0 mt-2 text-sm leading-6 text-gray-500">{description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------
+   5C. HOW TO ORDER + PLANNING TIPS
+------------------------------------------------------------------- */
+export function DisplayRackBuyingGuide() {
+  const steps = [
+    ["Share Your Requirements", "Tell us about your business, required rack type and quantity."],
+    ["Discuss Your Store Space", "Share your store dimensions and product display requirements."],
+    ["Finalize the Rack Configuration", "Discuss suitable sizes, shelf arrangements, colours and finishes."],
+    ["Confirm Your Order", "Finalize the specifications and coordinate the order and delivery process."],
+  ];
+  const tips = [
+    ["Shop Dimensions", "Measure available floor and wall space before selecting rack sizes."],
+    ["Product Type", "Consider product dimensions, weight and quantity before choosing shelves."],
+    ["Rack Material", "Select a suitable material and finish for your retail or commercial use."],
+    ["Shelf Configuration", "Choose shelf quantity, depth and arrangement according to your products."],
+  ];
+
+  return (
+    <section className="bg-[#F4F5F6]">
+      <div className={`${wrap} ${sectionPad} grid gap-12 lg:grid-cols-2`}>
+        <div className="flex flex-col gap-6">
+          <SectionHead
+            kicker="Simple ordering process"
+            title="From Enquiry to Your New Store Display"
+            intro="Get started with your display rack requirement through a simple, step-by-step process."
+          />
+          <ol className="m-0 flex list-none flex-col gap-4 p-0">
+            {steps.map(([title, description], index) => (
+              <li key={title} className="flex gap-4 rounded-xl border border-gray-200 bg-white p-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#202A35] font-bold text-white">{index + 1}</span>
+                <span>
+                  <strong className="block text-[#202A35]">{title}</strong>
+                  <span className="mt-1 block text-sm leading-6 text-gray-500">{description}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="flex flex-col gap-6">
+          <SectionHead
+            kicker="Before you buy"
+            title="Planning the Right Display Rack for Your Shop"
+            intro="Consider these important factors before selecting a display rack in Delhi for your business."
+          />
+          <div className="grid gap-3 sm:grid-cols-2">
+            {tips.map(([title, description]) => (
+              <article key={title} className={`${card} p-4`}>
+                <h3 className={h3}>{title}</h3>
+                <p className="mb-0 mt-2 text-sm leading-6 text-gray-500">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------
+   5D. DISPLAY RACK ENQUIRY CTA
+------------------------------------------------------------------- */
+export function DisplayRackEnquiryCta({ data = siteData }) {
+  return (
+    <section className="bg-[#202A35]">
+      <div className={`${wrap} flex flex-col items-start justify-between gap-6 py-12 sm:flex-row sm:items-center sm:py-14`}>
+        <div className="max-w-3xl">
+          <p className="mb-2 text-sm font-bold uppercase tracking-wider text-orange-300">Arya Insulation Pvt. Ltd.</p>
+          <h2 className="m-0 font-['Outfit',sans-serif] text-3xl font-bold leading-tight !text-white sm:text-4xl">
+            Looking for a Display Rack in Delhi?
+          </h2>
+          <p className="mb-0 mt-3 max-w-2xl text-[15px] leading-7 text-gray-300">
+            Explore display rack solutions for retail shops, supermarkets, grocery stores and showrooms.
+            Contact our team to discuss your requirements and request a quotation.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <Cta href="#delhi-quote" size="lg">Get a Free Quote</Cta>
+          <Cta href={data.phoneHref} variant="outline" size="lg" className="border-white text-[#202A35]">Call Us</Cta>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------
    5. MATERIALS TABLE
 ------------------------------------------------------------------- */
 const materials = [
@@ -588,7 +789,7 @@ export function MaterialsTable({ rows = materials }) {
     <section id="delhi-materials" className="bg-[#F4F5F6]">
       <div className={`${wrap} ${sectionPad} flex flex-col gap-8`}>
         <SectionHead
-          title="Display Rack Materials Compared"
+          title="Display Rack Materials and Options"
           intro="Most display racks have a powder coated steel frame. The shelves 
           and finish change how they look and what they can carry."
         />
@@ -600,17 +801,17 @@ export function MaterialsTable({ rows = materials }) {
                 <th scope="col" className={th}>Look</th>
                 <th scope="col" className={th}>Strength</th>
                 <th scope="col" className={th}>Best for</th>
-                <th scope="col" className={`${th} text-right`}>Cost</th>
+               
               </tr>
             </thead>
             <tbody>
-              {rows.map(([material, look, strength, bestFor, cost]) => (
+              {rows.map(([material, look, strength, bestFor]) => (
                 <tr key={material} className={row}>
                   <td className={`${td} font-semibold text-[#202A35]`}>{material}</td>
                   <td className={`${td} text-gray-500`}>{look}</td>
                   <td className={td}>{strength}</td>
                   <td className={`${td} text-gray-500`}>{bestFor}</td>
-                  <td className={`${td} text-right font-bold text-[#202A35]`}>{cost}</td>
+       
                 </tr>
               ))}
             </tbody>
@@ -844,7 +1045,7 @@ export function DeliveryAreas({ items = areas }) {
       <div className={`${wrap} ${sectionPad} flex flex-col gap-8`}>
         <SectionHead
           kicker="Delivery across Delhi"
-          title="Display Racks Delivered Across Delhi"
+          title="Display Rack Supplier & Delivery Across Delhi"
           intro="From the wholesale markets of Old Delhi to the newest shops in Dwarka. Delivery times are counted from order confirmation."
         />
 
@@ -882,7 +1083,7 @@ export function Projects({ items = projects }) {
   return (
     <section id="delhi-projects" className="bg-[#F4F5F6]">
       <div className={`${wrap} ${sectionPad} flex flex-col gap-8`}>
-        <SectionHead kicker="Delhi projects" title="Display Rack Projects in Delhi" />
+        <SectionHead kicker="Delhi projects" title="Display Rack Projects & Solutions in Delhi" />
         <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-[18px]">
           {items.map((p) => (
             <article key={p.title} className={card}>
@@ -967,7 +1168,7 @@ export function Faqs({ data = siteData }) {
   return (
     <section id="delhi-faqs" className="bg-[#F4F5F6]">
       <div className={`${wrap} ${sectionPad} flex w-full flex-col gap-8`}>
-        <h2 className={`${h2} text-center`}>Display Racks in Delhi: FAQs</h2>
+        <h2 className={`${h2} text-center`}>Display Rack in Delhi: FAQs</h2>
         <div className="flex flex-col gap-3">
           {faqs(data).map(([q, a], i) => (
             <details
@@ -1265,16 +1466,20 @@ export default function DelhiPage({ data = siteData, onQuoteSubmit }) {
     <div className="delhi-page w-full overflow-x-clip bg-white font-['Inter',system-ui,sans-serif] text-base leading-relaxed text-gray-900 [&_img]:max-w-full [&_svg]:max-w-full [&_iframe]:max-w-full [&_table]:whitespace-normal [&_a]:[-webkit-tap-highlight-color:transparent] [&_button]:[-webkit-tap-highlight-color:transparent] [&_section]:scroll-mt-4 [&_.overflow-x-auto]:max-w-full">
 <Hero data={data} onSubmit={handleQuoteSubmit} />
       <DelhiTrustStrip />
-     <Products/>
+      <Products />
+      <DisplayRackManufacturerIntro />
+      <DisplayRackBenefits />
       <MaterialsTable />
-      <Price/>
+      <Price />
       {/* <SizesTable /> */}
       <QualityChecks data={data} />
-     
+      <DisplayRackLayouts />
+      <DisplayRackBuyingGuide />
       <DeliveryAreas />
       <Projects />
-      <Form/>
+      <Form />
       <Faqs data={data} />
+      <DisplayRackEnquiryCta data={data} />
       {/* <FinalCta data={data} /> */}
       <FindUs data={data} />
       {/* <SiteFooter data={data} />
