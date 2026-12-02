@@ -127,11 +127,28 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const onCityQuoteClick = (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const quoteLink = event.target.closest(
+        'a[href="#delhi-quote"], a[href="#noida-quote"], a[href="#gurgaon-quote"]'
+      );
+      if (!quoteLink) return;
+
+      event.preventDefault();
+      setQuoteOpen(true);
+    };
+
+    document.addEventListener("click", onCityQuoteClick);
+    return () => document.removeEventListener("click", onCityQuoteClick);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen || quoteOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [menuOpen]);
+  }, [menuOpen, quoteOpen]);
 
 if (pathname.startsWith("/admin")) return null;
 
@@ -445,20 +462,23 @@ if (pathname.startsWith("/admin")) return null;
                   </ul>
 
                   <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <a
+                    {/* <a
                       href="/brochure.pdf"
                       className="flex items-center justify-center gap-2 rounded-full border-2 border-[#0A2457] py-3 text-sm font-bold text-[#0A2457]"
                     >
                       <Download size={17} /> Brochure Download
-                    </a>
-                    <a
-                      href="/contact"
-                      onClick={() => setMenuOpen(false)}
+                    </a> */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setQuoteOpen(true);
+                      }}
                       className="flex items-center justify-center gap-2 rounded-full py-3 text-sm font-extrabold text-white"
                       style={{ background: `linear-gradient(90deg,${C.orange},${C.orangeLight})` }}
                     >
                       Free Quote <ArrowRight size={17} />
-                    </a>
+                    </button>
                   </div>
 
                   <div className="mt-5 flex flex-col gap-3 border-t border-[#E3E9F4] pt-4 text-sm font-semibold text-[#33415f]">
@@ -534,7 +554,11 @@ if (pathname.startsWith("/admin")) return null;
         ))}
       </div>
 
-        <Popup open={quoteOpen} onClose={() => setQuoteOpen(false)} />
+        <Popup
+          open={quoteOpen}
+          onClose={() => setQuoteOpen(false)}
+          lockBodyScroll={false}
+        />
     </>
   );
 }

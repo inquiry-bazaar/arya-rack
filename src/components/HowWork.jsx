@@ -235,7 +235,7 @@ export default function HowWork() {
             <motion.i initial={reduce ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }} style={{ originX: 0 }} />
           </div>
 
-          <h2 id="hw-title" className="hw-h2">
+          <h2 id="hw-title" className="hw-h2 ">
             From Your First Call to a{" "}
             <em>
               Fully Fitted Store

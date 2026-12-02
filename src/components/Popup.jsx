@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, Mail, Phone, User, X } from "lucide-react";
 import { openInquiryWhatsApp, sendInquiry } from "@/lib/inquiries";
 const EASE = [0.22, 1, 0.36, 1];
 
-export default function Popup({ open, onClose }) {
+export default function Popup({ open, onClose, lockBodyScroll = true }) {
   const reduce = useReducedMotion();
   const [form, setForm] = useState({ name: "", phone: "", email: "", requirement: "" });
   const [loading, setLoading] = useState(false);
@@ -15,16 +15,16 @@ export default function Popup({ open, onClose }) {
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (lockBodyScroll) document.body.style.overflow = "hidden";
     const handleKeyDown = (event) => {
       if (event.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      if (lockBodyScroll) document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [open, onClose]);
+  }, [open, onClose, lockBodyScroll]);
 
   const update = (event) => {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));

@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import MobileCategorySelect from "@/components/MobileCategorySelect";
 
 // Category Data — 10 categories
 const CATEGORIES = [
@@ -181,6 +182,16 @@ export default function Categories() {
               <ArrowRight size={19} />
             </span>
           </a>
+        </div>
+
+        <div className="mb-5 md:hidden">
+          <MobileCategorySelect
+            label="Choose a category"
+            options={CATEGORIES.map((item) => ({
+              label: item.title,
+              value: item.href,
+            }))}
+          />
         </div>
 
         {/* Static category grid — 5 cards per row on large screens */}

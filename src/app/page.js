@@ -25,8 +25,15 @@ export default function Home() {
   return (
     <>
   <Hero/>
-  <About/>
-  <Categories/>
+  <div className="flex flex-col">
+  <div className="order-3 md:order-2">
+    <About />
+  </div>
+
+  <div className="order-1 md:order-2">
+    <Categories />
+  </div>
+  </div>
   <CTA/>
   <VideosSection/>
   <Products/>

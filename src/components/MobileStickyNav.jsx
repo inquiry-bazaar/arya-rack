@@ -13,6 +13,8 @@ import {
   MessageCircle,
 } from "lucide-react";
 
+
+
 const categories = [
   {
     
@@ -77,7 +79,7 @@ const categories = [
 ];
 
 export default function MobileStickyNav({
-  categoryBasePath = "/category",
+  categoryBasePath = "",
   onCategorySelect,
 }) {
   const [productsOpen, setProductsOpen] = useState(false);
@@ -126,8 +128,8 @@ export default function MobileStickyNav({
             <div className="grid grid-cols-2 gap-x-3 gap-y-5">
               {categories.map((category) => (
                 <Link
-                  key={category.id}
-                  href={category.slug}
+                  key={category.slug}
+                  href={`${categoryBasePath}/${category.slug}`}
                   onClick={() => {
                     onCategorySelect?.(category);
                     closePopup();
@@ -194,14 +196,7 @@ export default function MobileStickyNav({
             </span>
           </button>
 
-          {/* CONTACT */}
-          <Link
-            href="/contact-us"
-            className="flex h-full flex-col items-center justify-center gap-1 text-[#17202c]"
-          >
-            <Contact size={17} strokeWidth={2.5} />
-            <span className="text-[12px] font-semibold">Contact Us</span>
-          </Link>
+ 
 
           {/* CALL */}
           <a
@@ -211,6 +206,15 @@ export default function MobileStickyNav({
             <Phone size={17} strokeWidth={2.5} />
             <span className="text-[12px] font-semibold">Call Now</span>
           </a>
+
+                   {/* WHATSAPP */}
+          <Link
+            href="https://wa.me/918587901795"
+            className="flex h-full flex-col items-center justify-center gap-1 text-[#17202c]"
+          >
+            <MessageCircle size={17} strokeWidth={2.5} />
+            <span className="text-[12px] font-semibold">WhatsApp</span>
+          </Link>
         </div>
       </div>
 

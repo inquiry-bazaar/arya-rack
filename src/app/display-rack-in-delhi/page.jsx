@@ -1039,36 +1039,6 @@ const areas = [
   { name: "East Delhi", places: "Laxmi Nagar, Gandhi Nagar, Shahdara, Mayur Vihar", days: "On confirmation" },
 ];
 
-export function DeliveryAreas({ items = areas }) {
-  return (
-    <section id="delhi-areas" className="bg-[#F4F5F6]">
-      <div className={`${wrap} ${sectionPad} flex flex-col gap-8`}>
-        <SectionHead
-          kicker="Delivery across Delhi"
-          title="Display Rack Supplier & Delivery Across Delhi"
-          intro="From the wholesale markets of Old Delhi to the newest shops in Dwarka. Delivery times are counted from order confirmation."
-        />
-
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {items.map((a) => (
-            <div key={a.name} className={card}>
-              <ShelfLip />
-              <div className="flex flex-col gap-2.5 p-5">
-                <h3 className={h3}>{a.name}</h3>
-                <p className="m-0 text-[14.5px] text-gray-500">
-                  {a.places}
-                </p>
-                <span className="text-[13.5px] font-semibold text-[#F97316]">
-                  Delivery: {a.days}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* ------------------------------------------------------------------
    10. PROJECTS
@@ -1264,171 +1234,7 @@ export function FinalCta({ data = siteData, cities = nearbyCities }) {
   );
 }
 
-/* ------------------------------------------------------------------
-   14. FIND US (contact-us page location section)
-------------------------------------------------------------------- */
-export function FindUs({ data = siteData }) {
-  const placeQuery = encodeURIComponent(
-    "Arya Industry Supermarket Rack, Slotted Angle Rack and Shopping Trolley Manufacturer, Nangli Sakrawati, New Delhi 110043"
-  );
-  const mapSrc = `https://www.google.com/maps?q=${placeQuery}&z=15&hl=en&output=embed`;
-  const mapViewUrl = `https://www.google.com/maps/search/?api=1&query=${placeQuery}`;
-  const mapDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${placeQuery}`;
 
-  return (
-    <section className="bg-[#F5F6F3] px-4 py-14 sm:px-10 sm:py-8 
-    lg:px-16 lg:py-14">
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F97316]">
-              Find Us
-            </span>
-            <h2 className="mt-4 text-3xl font-extrabold sm:text-5xl">
-              Let&apos;s Connect <span className="text-[#F97316]">In Person.</span>
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-7 text-slate-500">
-            Connect with Arya Industry to discuss your retail display rack requirements
-            and explore our solutions.
-          </p>
-        </div>
-
-        <div className="grid overflow-hidden rounded-2xl bg-white shadow-xl lg:grid-cols-[1fr_360px]">
-          <div className="relative h-[350px] sm:h-[480px]">
-            <iframe
-              title="Arya Industry Google Map Location"
-              src={mapSrc}
-              width="100%"
-              height="100%"
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full border-0"
-            />
-          </div>
-
-          <div className="flex flex-col justify-center bg-[#071D49] p-6 text-white sm:p-12">
-            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#F97316]">
-              <Building2 size={27} />
-            </div>
-            <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
-              Arya Industry
-            </p>
-            <h3 className="mt-3 text-2xl font-extrabold !text-white sm:text-3xl">
-              Your Retail Display Partner.
-            </h3>
-            <p className="mt-5 text-sm leading-8 !text-white">
-              Ground Floor Plot AT Kh No-13, 18/1 And 8 G,
-              Near Coca-Cola Factory, Najafgarh,
-              South West Delhi - 110043.
-            </p>
-            <div className="my-8 h-px bg-white/15" />
-            <a
-              href={data.phoneHref}
-              className="flex items-center gap-3 text-sm font-semibold transition hover:text-orange-400"
-            >
-              <Phone size={20} className="shrink-0 text-[#F97316]" />
-              {data.phone}
-            </a>
-            <a
-              href={`mailto:${data.email}`}
-              className="mt-6 flex items-center gap-3 break-all text-sm font-semibold transition hover:text-orange-400"
-            >
-              <Mail size={20} className="shrink-0 text-[#F97316]" />
-              {data.email}
-            </a>
-            <a
-              href={mapViewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 flex items-center gap-3 text-sm font-semibold transition hover:text-orange-400"
-            >
-              <MapPin size={20} className="shrink-0 text-[#F97316]" />
-              View on Google Maps
-            </a>
-            <a
-              href={mapDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl bg-[#F97316] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#E4560A]"
-            >
-              <MapPin size={19} />
-              Get Directions
-              <ArrowUpRight size={18} />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------
-   15. FLOATING CALL + WHATSAPP BUTTONS
-------------------------------------------------------------------- */
-export function SiteFooter({ data = siteData }) {
-  return (
-    <footer className="bg-[#202A35] text-white">
-      <div className={`${wrap} grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]`}>
-        <div>
-          <div className="text-2xl font-bold">{data.brand}</div>
-          <p className="mt-2 max-w-xs text-sm leading-6 text-gray-300">{data.brandTagline}. Manufacturers of high-quality display racks and shop fixtures for retail businesses.</p>
-        </div>
-        <div>
-          <h3 className="font-semibold">Quick Links</h3>
-          <ul className="mt-3 space-y-2 text-sm text-gray-300">
-            {navLinks.map((link) => <li key={link.href}><a className="hover:text-orange-300" href={link.href}>{link.label}</a></li>)}
-          </ul>
-        </div>
-        <div>
-          <h3 className="font-semibold">Service Locations</h3>
-          <ul className="mt-3 space-y-2 text-sm text-gray-300">
-            {["Delhi","Gurugram","Noida","Faridabad","Ghaziabad"].map((city) => <li key={city}>{city}</li>)}
-          </ul>
-        </div>
-        <div>
-          <h3 className="font-semibold">Contact Us</h3>
-          <div className="mt-3 space-y-2 break-words text-sm text-gray-300">
-            <p>{data.phone}</p><p>{data.email}</p><p>{data.hours}</p><p>{data.address}</p>
-          </div>
-        </div>
-      </div>
-      <div className="border-t border-white/15">
-        <div className={`${wrap} flex flex-col gap-2 py-4 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between`}>
-          <span>© {new Date().getFullYear()} {data.company}. All rights reserved.</span>
-          <span>Privacy Policy&nbsp; | &nbsp;Terms &amp; Conditions</span>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-export function WhatsAppButton({ data = siteData }) {
-  return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 max-md:bottom-3 max-md:right-3">
-      <a
-        href={data.phoneHref}
-        aria-label={`Call ${data.phone}`}
-        className={`flex h-12 w-12 items-center justify-center rounded-full bg-[#F97316] shadow-[0_8px_24px_rgba(11,34,83,0.25)] transition-colors hover:bg-[#202A35] motion-reduce:transition-none ${focus}`}
-      >
-        <Icon stroke="#ffffff" width={2.2}>
-          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
-        </Icon>
-      </a>
-      <a
-        href={data.whatsappHref}
-        aria-label="Chat with us on WhatsApp"
-        className={`inline-flex min-h-[52px] items-center gap-2 rounded-full bg-[#202A35] px-5 text-[15px] font-bold text-white no-underline max-[420px]:min-h-[46px] max-[420px]:px-[14px] max-[420px]:text-[13px] shadow-[0_8px_24px_rgba(11,34,83,0.3)] ring-2 ring-[#F97316] transition-colors hover:bg-[#F97316] hover:text-white motion-reduce:transition-none ${focus}`}
-      >
-        <Icon stroke="#ffffff">
-          <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z" />
-        </Icon>
-        WhatsApp us
-      </a>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------
    PAGE – assembles every component
@@ -1475,15 +1281,15 @@ export default function DelhiPage({ data = siteData, onQuoteSubmit }) {
       <QualityChecks data={data} />
       <DisplayRackLayouts />
       <DisplayRackBuyingGuide />
-      <DeliveryAreas />
+   
       <Projects />
       <Form />
       <Faqs data={data} />
       <DisplayRackEnquiryCta data={data} />
-      {/* <FinalCta data={data} /> */}
-      <FindUs data={data} />
-      {/* <SiteFooter data={data} />
-      <WhatsAppButton data={data} /> */}
+      {/* <FinalCta data={data} />  */}
+  
+  
+   
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
+import MobileCategorySelect from "@/components/MobileCategorySelect";
 import { catalogue, categoryList } from "@/Data/products";
 
 export const metadata = {
@@ -88,6 +89,14 @@ export default function ProductsPage() {
        backdrop-blur-md supports-[backdrop-filter]:bg-white/75 px-5 md:px-15">
         <div className="section-pad">
           <div className="flex items-center gap-5 py-3.5">
+            <MobileCategorySelect
+              label="Choose a category"
+              options={grouped.map((category) => ({
+                label: category.name,
+                value: `#${category.slug}`,
+              }))}
+            />
+
             {/* label */}
             <span className="hidden shrink-0 items-center gap-2 border-r border-[#e3e9f6] pr-5 text-[11px] font-bold uppercase tracking-[0.14em] text-navy/50 lg:inline-flex">
               <svg
@@ -107,7 +116,7 @@ export default function ProductsPage() {
             {/* scrollable track with soft edge fade */}
             <ul
               aria-label="Product categories"
-              className="no-scrollbar flex flex-1 gap-2 overflow-x-auto py-1 [mask-image:linear-gradient(to_right,transparent,#000_16px,#000_calc(100%-24px),transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_16px,#000_calc(100%-24px),transparent)] px-4 lg:px-2"
+              className="no-scrollbar hidden flex-1 gap-2 overflow-x-auto py-1 [mask-image:linear-gradient(to_right,transparent,#000_16px,#000_calc(100%-24px),transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_16px,#000_calc(100%-24px),transparent)] px-4 lg:px-2 md:flex"
             >
               {grouped.map((c) => (
                 <li key={c.slug} className="shrink-0">

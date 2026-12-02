@@ -448,7 +448,8 @@ export default function About() {
           initial="hidden"
           whileInView="show"
           viewport={VIEW}
-          className="flex flex-col justify-center px-6 pb-4 pt-14 sm:px-10 lg:py-0 lg:pl-[0.8%] lg:pr-[3.2%]"
+          className="flex flex-col justify-center px-6 pb-4 pt-2 sm:px-10
+           lg:py-0 lg:pl-[0.8%] lg:pr-[3.2%]"
         >
           {/* Eyebrow */}
           <motion.div variants={rise} className="flex items-center gap-[1.2vw] max-lg:gap-4">

@@ -293,42 +293,56 @@ const quickSpecs = [
 
               </div>
 
-              {/* ACTION BUTTONS */}
+        {/* ACTION BUTTONS */}
+<div className="mt-5 flex flex-wrap gap-2 justify-start">
 
-              <div className="mt-5 flex flex-wrap gap-2">
+  {/* Request Quote - Mobile Full Width */}
+  <button
+    type="button"
+    onClick={() => setQuoteOpen(true)}
+    className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#f47721] px-5 text-[15px] font-extrabold text-white shadow-md shadow-orange-100 transition hover:bg-[#e56815]"
+  >
+    Request a Quote
+    <ArrowRight size={14} />
+  </button>
 
-                <button
-                  type="button"
-                  onClick={() => setQuoteOpen(true)}
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#f47721] px-5 text-[15px] font-extrabold text-white shadow-md shadow-orange-100 transition hover:bg-[#e56815]"
-                >
-                  Request a Quote
-                  <ArrowRight size={14} />
-                </button>
+  {/* Call Now */}
+  <a
+    href="tel:8587901795"
+    className="inline-flex h-10 flex-1 sm:flex-none items-center justify-center 
+    gap-2 rounded-lg bg-red-600 px-5 sm:px-13 text-[15px] font-extrabold !text-white 
+    shadow-md transition hover:bg-[#e56815]"
+  >
+    Call Now
+    <ArrowRight size={14} />
+  </a>
 
-                {product.brochure ? (
-                  <a
-                    href={product.brochure}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#174f7e] bg-white px-4 text-[15px] font-bold text-[#174f7e] transition hover:bg-[#edf4f9]"
-                  >
-                    <Download size={13} />
-                    Download Brochure
-                  </a>
-                ) : (
-                  <a
-                    href={whatsapp}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#174f7e] bg-white px-4 text-[15px] font-bold text-[#174f7e] transition hover:bg-[#edf4f9]"
-                  >
-                    <MessageCircle size={13} />
-                    WhatsApp Enquiry
-                  </a>
-                )}
+  {/* Brochure / WhatsApp */}
+  {product.brochure ? (
+    <a
+      href={product.brochure}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex h-10 flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg border border-[#174f7e] bg-white px-3 sm:px-4 text-[14px] sm:text-[15px] font-bold text-[#174f7e] transition hover:bg-[#edf4f9]"
+    >
+      <Download size={13} />
+      Download Brochure
+    </a>
+  ) : (
+    <a
+      href={whatsapp}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex h-10 flex-1 sm:flex-none items-center justify-center gap-2 rounded-lg 
+      border border-[#174f7e] bg-[#16834A] px-3 sm:px-4 text-[14px] sm:text-[15px] font-bold 
+      !text-white transition hover:bg-[#edf4f9] hover:!text-[#174f7e] sm:hover:bg-[#16834A] sm:hover:!text-white"
+    >
+      <MessageCircle size={13} />
+      WhatsApp Enquiry
+    </a>
+  )}
 
-              </div>
+</div>
             </div>
           </div>
 
@@ -657,7 +671,7 @@ const quickSpecs = [
       ========================================= */}
 
       {product.relatedProducts?.length > 0 && (
-        <section className="bg-white px-5 py-12 sm:px-8 lg:px-12">
+        <section className="bg-white px-5 py-8 sm:px-8 lg:px-12">
 
           <div className="mx-auto max-w-[1360px]">
 
@@ -723,7 +737,7 @@ const quickSpecs = [
 
      
 
-      <div className="h-14 lg:hidden" />
+      <div className="h-2 md:h-0 lg:hidden" />
 
     </main>
     <Popup open={quoteOpen} onClose={() => setQuoteOpen(false)} />
