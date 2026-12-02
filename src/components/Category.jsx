@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import ProductCard from "@/components/ProductCard";
 import { catalogue, categoryList } from "@/Data/products";
+import MobileCategorySelect from "@/components/MobileCategorySelect";
 
 export default function Category({ category }) {
   const items = catalogue.filter((p) => p.category === category.name);
@@ -50,44 +51,19 @@ export default function Category({ category }) {
     ))}
   </div>
 
-  {/* MOBILE - HORIZONTAL SLIDER */}
-  <div className="relative md:hidden">
-    <div
-      className="flex gap-2 overflow-x-auto pb-2 scroll-smooth"
-      style={{
-        scrollbarWidth: "none",
-        msOverflowStyle: "none",
-        WebkitOverflowScrolling: "touch",
-      }}
-    >
-      <Link
-        href="/products"
-        className="shrink-0 rounded-full border border-[#dbe3f3] bg-white px-4 py-2 text-[13px] font-semibold text-navy"
-      >
-        All products
-      </Link>
-
-      {categoryList.map((c) => (
-        <Link
-          key={c.slug}
-          href={`/${c.slug}`}
-          className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-[13px] font-semibold transition ${
-            c.slug === category.slug
-              ? "border-brand bg-brand text-white"
-              : "border-[#dbe3f3] bg-white text-navy"
-          }`}
-        >
-          {c.name}
-        </Link>
-      ))}
-    </div>
-
-    {/* Hide scrollbar
-    <style jsx>{`
-      div::-webkit-scrollbar {
-        display: none;
-      }
-    `}</style> */}
+  {/* MOBILE - CATEGORY SELECT */}
+  <div className="md:hidden">
+    <MobileCategorySelect
+      label="Choose a category"
+      defaultValue={`/${category.slug}`}
+      options={[
+        { label: "All products", value: "/products" },
+        ...categoryList.map((c) => ({
+          label: c.name,
+          value: `/${c.slug}`,
+        })),
+      ]}
+    />
   </div>
 
 </div>

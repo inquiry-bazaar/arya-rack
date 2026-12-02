@@ -7,18 +7,7 @@ import Price from "@/components/Price";
 import Products from "@/components/Products";
 import { ArrowUpRight, Building2, Mail, MapPin, Phone } from "lucide-react";
 
-/* ------------------------------------------------------------------
-   Delhi city page – redesigned UI components (React + Tailwind, no CSS file)
 
-   Palette matched to the approved reference graphic:
-     charcoal #202A35   orange #F97316   soft grey #F3F4F6
-     plus white and muted grey borders.
-
-   Design idea: soft grey section backgrounds, white cards, charcoal
-   typography and restrained orange accents for actions and highlights.
-
-   Fonts: add Outfit (500-800) and Inter (400-700) from Google Fonts.
-------------------------------------------------------------------- */
 
 export const siteData = {
   brand: "ARYA INSULATION",
@@ -362,9 +351,9 @@ export function Hero({ data = siteData, onSubmit }) {
             {/* Heading */}
             <div className="space-y-3">
               <h1 className="m-0 font-['Outfit',sans-serif] text-[clamp(36px,4vw,58px)] font-bold leading-[1.06] tracking-tight text-[#202A35]">
-                Display Rack
+                Display Rack 
                 <span className="mt-1 inline-block border-b-[5px] border-[#F97316] pb-1 text-[#F97316]">
-                  in Delhi
+                   in Delhi
                 </span>
                 <span className="mt-2 block text-[clamp(21px,2.1vw,29px)] font-semibold text-[#202A35]">
                   Manufacturer &amp; Supplier

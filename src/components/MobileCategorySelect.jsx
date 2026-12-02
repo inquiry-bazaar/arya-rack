@@ -1,12 +1,16 @@
 "use client";
 
-export default function MobileCategorySelect({ label, options }) {
+export default function MobileCategorySelect({
+  label,
+  options,
+  defaultValue = "",
+}) {
   return (
     <label className="block md:hidden">
       <span className="sr-only">{label}</span>
       <select
         aria-label={label}
-        defaultValue=""
+        defaultValue={defaultValue}
         onChange={(event) => {
           if (event.currentTarget.value) {
             window.location.assign(event.currentTarget.value);
