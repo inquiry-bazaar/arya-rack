@@ -1123,56 +1123,49 @@ export function QualityChecks({ data = siteData }) {
 
 export function DisplayRackLayouts() {
   const layouts = [
-    [
-      "Single-Sided Display Rack",
-      "Suitable for placing racks along store walls and creating organized product sections.",
-      "/product/Single Sided Wall Gondola Rack.webp",
-      "single-sided-wall-gondola-rack",
-    ],
-    [
-      "Double-Sided Display Rack",
-      "A practical option for supermarkets and retail outlets that need product display on both sides.",
-      "/product/Bright White Gondola Shelf Studio Shot.webp",
-      "double-sided-gondola-supermarket-rack",
-    ],
-    [
-      "Wall-Mounted Display Rack",
-      "Make use of vertical wall space while keeping the main floor area open.",
-      "/product/Slatwall Display Panel.webp",
-      "slatwall-display-panel",
-    ],
-    [
-      "Gondola Display Rack",
-      "Create product aisles and clearly arranged shopping sections in retail stores.",
-      "/product/Modern Green-Trimmed Supermarket Display - Copy.webp",
-      "corner-gondola-display-rack",
-    ],
-  
+    ["Single-Sided Display Rack", "Suitable for placing racks along store walls and creating organized product sections.", "/product/Single Sided Wall Gondola Rack.webp", "single-sided-wall-gondola-rack"],
+    ["Double-Sided Display Rack", "A practical option for supermarkets and retail outlets that need product display on both sides.", "/product/Bright White Gondola Shelf Studio Shot.webp", "double-sided-gondola-supermarket-rack"],
+    ["Wall-Mounted Display Rack", "Make use of vertical wall space while keeping the main floor area open.", "/product/Slatwall Display Panel.webp", "slatwall-display-panel"],
+    ["Gondola Display Rack", "Create product aisles and clearly arranged shopping sections in retail stores.", "/product/Modern Green-Trimmed Supermarket Display - Copy.webp", "corner-gondola-display-rack"],
   ];
 
   return (
-    <section className="bg-[#F7F4EF]">
-      <div className={`${wrap} ${sectionPad} flex flex-col gap-5 sm:gap-6`}>
+    <section className="bg-white">
+      <div className={`${wrap} ${sectionPad} flex flex-col gap-8`}>
         <SectionHead
           kicker="Store planning"
-          title="Display Rack Layouts for Different Gurgaon Shops"
+          title="Display Rack Layouts for Different Noida Shops"
           intro="Every shop has different space and product requirements. Choose a display rack layout that supports product visibility, customer movement and efficient use of the available area."
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {layouts.map(([title, description, image, slug]) => (
-            <Link key={title} href={`/${slug}`} className={`${card} block text-inherit no-underline`}>
-              <div className="flex aspect-[4/3] items-center justify-center bg-gray-50 p-4">
+            <Link
+              key={title}
+              href={`/${slug}`}
+              className={`${card} group block text-inherit no-underline`}
+            >
+              {/* Image */}
+              <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-gray-50 p-4">
+
                 <img
                   src={image}
                   alt={title}
                   loading="lazy"
-                  className="h-full w-full object-contain"
+                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                 />
+
+                {/* Top Right Link Icon */}
+                <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#202A35] shadow-md transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#F97316] group-hover:text-white">
+                  <ArrowUpRight size={20} />
+                </span>
+
               </div>
 
-              <div className="p-4 sm:p-5">
+              {/* Content */}
+              <div className="p-5">
                 <h3 className={h3}>{title}</h3>
+
                 <p className="mb-0 mt-2 text-sm leading-6 text-gray-500">
                   {description}
                 </p>
@@ -1338,42 +1331,53 @@ const projects = [
 
 export function Projects({ items = projects }) {
   return (
-    <section id="gurgaon-projects" className="bg-[#F7F4EF]">
-      <div className={`${wrap} ${sectionPad} flex flex-col gap-5 sm:gap-6`}>
+    <section id="noida-projects" className="bg-[#F4F5F6]">
+      <div className={`${wrap} ${sectionPad} flex flex-col gap-8`}>
         <SectionHead
-          kicker="Gurgaon projects"
-          title="Display Rack Projects & Solutions in Gurgaon"
+          kicker="Noida projects"
+          title="Display Rack Projects & Solutions in Noida"
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.slice(0,3).map((project) => (
-            <Link key={project.title} href={project.slug ? `/${project.slug}` : "/products"} className={`${card} block text-inherit no-underline`}>
-              <div className="relative flex aspect-[16/10] items-center justify-center bg-gray-100 text-sm text-gray-500">
-                {project.image ? (
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-[18px]">
+          {items.slice(0, 3).map((p) => (
+            <Link
+              key={p.title}
+              href={p.slug ? `/${p.slug}` : "/products"}
+              className={`${card} group block text-inherit no-underline`}
+            >
+              <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-gray-100 text-sm text-gray-500">
+
+                {p.image ? (
                   <img
-                    src={project.image}
-                    alt={project.title}
+                    src={p.image}
+                    alt={p.title}
                     loading="lazy"
-                    className="block h-full w-full object-cover"
+                    className="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  project.photoLabel
+                  p.photoLabel
                 )}
 
-                <span className="absolute bottom-3 left-0 -skew-x-12 bg-[#123047] py-1 pl-6 pr-4">
+                {/* Top Right Link Icon */}
+                <span className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#202A35] shadow-md transition-all duration-300 group-hover:rotate-45 group-hover:bg-[#F97316] group-hover:text-white">
+                  <ArrowUpRight size={20} />
+                </span>
+
+                {/* Project Type */}
+                <span className="absolute bottom-3 left-0 -skew-x-12 bg-[#202A35] py-1 pl-6 pr-4">
                   <span className="inline-block skew-x-12 text-[13px] font-bold text-white">
-                    {project.type}
+                    {p.type}
                   </span>
                 </span>
               </div>
 
-              <div className="flex flex-col gap-1.5 border-t-4 border-t-[#C46A24] p-4 sm:p-[18px]">
+              <div className="flex flex-col gap-1.5 border-t-4 border-t-[#F97316] p-[18px]">
                 <h3 className={`${h3} text-[17px]`}>
-                  {project.title}
+                  {p.title}
                 </h3>
 
-                <span className="text-sm leading-6 text-gray-500">
-                  {project.detail}
+                <span className="text-[14.5px] text-gray-500">
+                  {p.detail}
                 </span>
               </div>
             </Link>
