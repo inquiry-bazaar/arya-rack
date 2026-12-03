@@ -299,7 +299,7 @@ export default function Footer() {
      
         </div>
 
-        <div className="af-bottom">
+        <div className="af-bottom mb-20 md:mb-3">
           <div className="af-container af-bottom-inner">
             <span>© {year} {site.name}. All rights reserved.</span>
             <div className="af-bottom-links">
