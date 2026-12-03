@@ -669,10 +669,10 @@ export function Hero({ data = siteData, onSubmit }) {
 
 export function GurgaonTrustStrip() {
   const items = [
-    ["116+", "Rack Designs"],
+    ["1500+", "Projects Completed"],
     ["GST", "Invoice Available"],
-    ["15+", "Experience"],
-    ["Gurgaon", "Delivery & Installation"],
+    ["15+", "Years of Experience"],
+    ["150+", "Number of Employees"],
   ];
 
   return (

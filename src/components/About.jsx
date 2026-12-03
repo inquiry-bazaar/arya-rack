@@ -527,7 +527,7 @@ className="mt-[2.1vw] grid w-full max-w-[760px] grid-cols-3 gap-2 sm:gap-4 lg:mt
                 1500+
               </span>
               <span className="mt-2 text-[clamp(11px,1.05vw,19px)] font-semibold leading-tight text-[#182338] sm:mt-3">
-              Projects
+                Projects Completed
               </span>
             </motion.div>
 
