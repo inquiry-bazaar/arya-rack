@@ -12,6 +12,13 @@ import {
 } from "lucide-react";
 
 const rackImages = [
+  "/gallery1.webp",
+  "/gallery2.webp",
+  "/gallery3.webp",
+  "/gallery4.webp",
+  "/gallery5.webp",
+  "/gallery6.webp",
+  "/gallery7.webp",
   "/racks/1711775886_fifoflowrack (1).webp",
   "/racks/about-syd.webp",
   "/racks/arya-display-rack-3.webp",
