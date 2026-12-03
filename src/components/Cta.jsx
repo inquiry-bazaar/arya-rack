@@ -23,7 +23,7 @@ export default function CTA() {
       transition={{ duration: 0.45 }}
       className="mb-7 flex flex-col gap-5 rounded-[20px] border border-[#E2E9F2]
         bg-[#F5F7FA] p-3 shadow-[0_8px_24px_rgba(15,42,75,0.05)]
-        sm:mb-8 sm:flex-row sm:items-center sm:justify-between sm:px-7 py-10"
+        sm:mb-8 sm:flex-row sm:items-center sm:justify-between sm:px-9 py-10"
     >
       <div className="max-w-2xl">
         <span className="mb-2 block text-[10px] font-extrabold uppercase
@@ -41,8 +41,7 @@ export default function CTA() {
         </p>
       </div>
 
-      <div className="flex w-full flex-col gap-2 sm:w-auto sm:min-w-[300px] sm:flex-row">
-        <a
+<div className="flex w-full flex-row gap-2 sm:w-auto sm:min-w-[300px]">        <a
           href={`tel:${CONTACT_PHONE}`}
           className="inline-flex min-h-11 flex-1 items-center justify-center gap-2
             rounded-xl border border-[#193653] bg-[#193653] px-5 py-3
