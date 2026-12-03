@@ -497,8 +497,7 @@ Our extensive range of display racks and shelving solutions is designed to meet 
           {/* Company stats */}
           <motion.div
             variants={rise}
-            className="mt-[2.1vw] grid w-full max-w-[760px] grid-cols-2 gap-3 sm:gap-4 lg:mt-[2vw] lg:gap-[1.2vw] max-lg:mt-7"
-          >
+className="mt-[2.1vw] grid w-full max-w-[760px] grid-cols-3 gap-2 sm:gap-4 lg:mt-[2vw] lg:gap-[1.2vw] max-lg:mt-7"             >
             <motion.div
               variants={pop}
               whileHover={{ y: -4 }}
@@ -508,8 +507,8 @@ Our extensive range of display racks and shelving solutions is designed to meet 
               bg-gray px-4 py-4 shadow-[0_8px_22px_rgba(32,44,64,0.06)] sm:min-h-[118px] sm:px-6 lg:min-h-[clamp(104px,9.2vw,176px)] lg:rounded-[14px] lg:px-[1.8vw]"
             >
               <span className="font-black leading-none tracking-[-0.06em] text-[#080B12] 
-              text-[clamp(38px,4.1vw,56px)]">
-                80+
+              text-[clamp(22px,4.1vw,56px)] sm:text-[clamp(32px,4.1vw,46px)]">
+                150+
               </span>
               <span className="mt-2 text-[clamp(11px,1.05vw,19px)] font-semibold leading-tight
               text-[#182338] sm:mt-3">
@@ -524,8 +523,23 @@ Our extensive range of display racks and shelving solutions is designed to meet 
               className="flex min-h-[104px] flex-col justify-center rounded-xl border border-[#E0E5EB] bg-[#F0F2F4] px-4 py-4 shadow-[0_8px_22px_rgba(32,44,64,0.05)] sm:min-h-[118px] sm:px-6 lg:min-h-[clamp(104px,9.2vw,176px)] lg:rounded-[14px] lg:px-[1.8vw]"
             >
               <span className="font-black leading-none tracking-[-0.06em] text-[#080B12] 
-              text-[clamp(38px,4.1vw,56px)]">
-                10+
+              text-[clamp(22px,4.1vw,56px)] sm:text-[clamp(32px,4.1vw,46px)]">
+                1500+
+              </span>
+              <span className="mt-2 text-[clamp(11px,1.05vw,19px)] font-semibold leading-tight text-[#182338] sm:mt-3">
+              Projects
+              </span>
+            </motion.div>
+
+            <motion.div
+              variants={pop}
+              whileHover={{ y: -4 }}
+              transition={{ type: "spring", stiffness: 280, damping: 18 }}
+              className="flex min-h-[104px] flex-col justify-center rounded-xl border border-[#E0E5EB] bg-[#F0F2F4] px-4 py-4 shadow-[0_8px_22px_rgba(32,44,64,0.05)] sm:min-h-[118px] sm:px-6 lg:min-h-[clamp(104px,9.2vw,176px)] lg:rounded-[14px] lg:px-[1.8vw]"
+            >
+              <span className="font-black leading-none tracking-[-0.06em] text-[#080B12] 
+              text-[clamp(22px,4.1vw,56px)] sm:text-[clamp(32px,4.1vw,46px)]">
+                15+
               </span>
               <span className="mt-2 text-[clamp(11px,1.05vw,19px)] font-semibold leading-tight text-[#182338] sm:mt-3">
                 Year Established

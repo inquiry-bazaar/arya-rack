@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { raw, slugify } from "@/Data/product-source.mjs";
 import {
@@ -28,7 +28,11 @@ const products = raw.map((product, index) => ({
 const ITEMS_PER_PAGE = 4;
 
 export default function Products() {
-  const [activeCategory, setActiveCategory] = useState("All Products");
+
+const [activeCategory, setActiveCategory] = useState("All Products");
+const [currentIndex, setCurrentIndex] = useState(0);
+
+const sliderRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(0);
 
   const filteredProducts = useMemo(() => {
@@ -47,10 +51,41 @@ export default function Products() {
     Math.min(currentPage - 1, totalPages - 4)
   );
 
-  const visibleProducts = filteredProducts.slice(
-    currentPage * ITEMS_PER_PAGE,
-    (currentPage + 1) * ITEMS_PER_PAGE
-  );
+  const visibleProducts = Array.from(
+  { length: Math.min(4, filteredProducts.length) },
+  (_, index) =>
+    filteredProducts[
+      (currentPage + index) % filteredProducts.length
+    ]
+);
+
+// Auto slide every 2 seconds
+useEffect(() => {
+  if (filteredProducts.length <= 4) return;
+
+  const interval = setInterval(() => {
+    setCurrentIndex((prev) =>
+      (prev + 1) % filteredProducts.length
+    );
+  }, 2000);
+
+  return () => clearInterval(interval);
+}, [filteredProducts.length]);
+
+// Smooth slider movement
+useEffect(() => {
+  if (!sliderRef.current) return;
+
+  const card = sliderRef.current.children[0];
+
+  if (card) {
+    const gap = window.innerWidth >= 640 ? 24 : 12;
+    const cardWidth = card.offsetWidth;
+
+    sliderRef.current.style.transform =
+      `translateX(-${currentIndex * (cardWidth + gap)}px)`;
+  }
+}, [currentIndex, filteredProducts]);
 
   const handleCategoryChange = (category) => {
     setActiveCategory(category);
@@ -102,60 +137,52 @@ export default function Products() {
         </div>
 
         {/* Product Grid */}
-        <div
-          key={activeCategory + currentPage}
-         className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-6 sm:gap-y-7 lg:grid-cols-4"
-        >
-          {visibleProducts.map((product, index) => (
-            <article
-              key={product.id}
-              className="group animate-[fadeIn_0.45s_ease_both] transition-transform duration-500 hover:-translate-y-1"
-              style={{ animationDelay: `${index * 80}ms` }}
+<div className="overflow-hidden">
+  <div
+    ref={sliderRef}
+    className="flex gap-3 transition-transform duration-700 ease-in-out sm:gap-6"
+  >
+    {filteredProducts.map((product) => (
+      <article
+        key={product.id}
+        className="w-[calc((100%-12px)/2)] flex-none sm:w-[calc((100%-72px)/4)]"
+      >
+        <div className="group">
+          <Link
+            href={`/${product.slug}`}
+            className="relative block overflow-hidden rounded-xl bg-[#F3F5F7]"
+          >
+            <div className="relative aspect-square w-full">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="h-full w-full object-contain p-3 transition-transform duration-700 group-hover:scale-105"
+              />
+
+              <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#183B67] shadow-md">
+                <ArrowUpRight size={17} />
+              </span>
+            </div>
+          </Link>
+
+          <div className="pt-3">
+            <h3 className="text-base font-semibold text-[#183B67] sm:text-lg">
+              {product.name}
+            </h3>
+
+            <Link
+              href={`/${product.slug}`}
+              className="mt-2.5 inline-flex items-center gap-2 border-b border-[#183B67]/30 pb-1 text-xs font-semibold text-[#183B67]"
             >
-
-              {/* Product Image */}
-              <Link
-                href={`/${product.slug}`}
-                className="relative block overflow-hidden rounded-xl bg-[#F3F5F7]"
-              >
-            <div className="relative aspect-square w-full overflow-hidden">
-<img
-  src={product.image}
-  alt={product.name}
-  className="h-full w-full object-contain p-3 transition-transform duration-700 ease-out group-hover:scale-105"
-/>
-                  {/* <span className="absolute left-3 top-3 rounded-full border border-white/80
-                   bg-white/90 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-[#183B67] backdrop-blur-sm">
-                    {product.category}
-                  </span> */}
-
-                  <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#183B67] shadow-md transition-all duration-300 group-hover:bg-[#183B67] group-hover:text-white group-hover:rotate-45">
-                    <ArrowUpRight size={17} />
-                  </span>
-
-                  <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#D98A4A] transition-all duration-500 group-hover:w-full" />
-
-                </div>
-              </Link>
-
-              {/* Product Details */}
-              <div className="pt-3">
-                <h3 className="text-base font-semibold text-[#183B67] transition-colors duration-300 group-hover:text-[#42658F] sm:text-lg">
-                  {product.name}
-                </h3>
-
-                <Link
-                  href={`/${product.slug}`}
-                  className="mt-2.5 inline-flex items-center gap-2 border-b border-[#183B67]/30 pb-1 text-xs font-semibold text-[#183B67] transition-all duration-300 hover:border-[#D98A4A] hover:text-[#D98A4A]"
-                >
-                  Read More
-                  <ArrowUpRight size={14} />
-                </Link>
-              </div>
-
-            </article>
-          ))}
+              Read More
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
         </div>
+      </article>
+    ))}
+  </div>
+</div>
 
         {/* Empty State */}
         {visibleProducts.length === 0 && (
